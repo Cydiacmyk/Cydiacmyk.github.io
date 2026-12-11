@@ -31,8 +31,7 @@ print("""跨行 "引号" '和' 换行都原样;只有连续三个同类引号收
 独立词 NULL→一个 0x00 字节(仅字面量含三引号);\$(id) 不执行;未闭合三引号报「三引号字符串未闭合」
 【3】变量 / 插值 / 表达式 / 值体系
 插值: $name ${name}→值, $$→pid, \$→字面$, 孤立$→字面$, $(命令)→stdout(输出是合法 dgh 源码则执行);括号嵌套≤8;\$(id) 不执行
-优先级(低→高): || < | < && < == != < > <= >= < + - < * / % < ! 一元- ( )
-glob /* /etc/* *.txt ? [abc] [a-z] ** 仅句首/(/,/|后,字符串/注释/乘除不展开
+优先级(低→高): || < | < && < == != < > <= >= < + - < * / % < ! 一元- ( )glob /* /etc/* *.txt ? [abc] [a-z] ** 仅句首/(/,/|后,字符串/注释/乘除不展开
 值: null int·bool num(double) dict(有序键值) str(含\0) file module fn list
 【4】完整 EBNF（v1，所有语句形态）
 program := stmt* EOF
@@ -54,7 +53,10 @@ expr := or_expr     or_expr := pipe_expr { "||" pipe_expr }
 pipe_expr := and_expr { "|" and_expr }        (* shell 管道,左结合 *)
 and_expr := cmp_expr { "&amp;&amp;" cmp_expr }
 cmp_expr := add_expr { ("=="|"!="|"&lt;"|">"|"&lt;="|">=") add_expr }
-add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }【5】if / for / fn / def / return / exit 全部变体
+add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }
+unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
+歧义消解: = → assign_stmt;( 或 . → postfix;;/NL/EOF/)/,/then/else/fi/done/} → expr_stmt;其它 → bare_cmd
+【5】if / for / fn / def / return / exit 全部变体
 if (1 == 1); then print("yes") else print("no") fi   :@ 完整
 if $x > 0; then print("positive") fi                  :@ 括号+分号+then
 if $x then print("truthy") fi                        :@ 括号/分号/then 皆可省
@@ -79,8 +81,7 @@ from os import system, get_env :@ 只摘符号进当前作用域;system("echo ok
 run_command("echo ok") | run_cammand("echo ok")(旧拼写别名) | system("echo ok") | os.system(...)
 print("id") | run_command()
 print("40+2") | eval(pipe)                     :@ 无参=左侧文本本身是命令串
-【7】fastboot() / mtk()：真 USB 协议层（独立内建，不走命令回退）
-旧 flash_iface() + g_flash_log 登记式实现已整体删除。现在 bif_fastboot_real / bif_mtk_real 在 src/usb_flash.inc 直接操作 Linux usbfs:
+【7】fastboot() / mtk()：真 USB 协议层（独立内建，不走命令回退）旧 flash_iface() + g_flash_log 登记式实现已整体删除。现在 bif_fastboot_real / bif_mtk_real 在 src/usb_flash.inc 直接操作 Linux usbfs:
   open("/dev/bus/usb/...", O_RDWR) + ioctl(USBDEVFS_CONTROL / USBDEVFS_BULK / CLAIMINTERFACE / SETINTERFACE)
   fastboot 认 interface 0xff/0x42/0x03,MTK 认 VID 0x0e8d;usb_devices() 返回枚举列表
   fastboot("devices")                          :@ usbfs 真枚举,无设备返回 []
@@ -112,5 +113,3 @@ DNS 代理模块 dnsdgh: full dnsdgh; dnsdgh.serve("5353,5354", "8.8.8.8,1.1.1.1
 文件: open(path,"w|a|r|rw|wr|r+|w+") 唯一合法句柄;read write(fd,str) write(fd,str,off)纯插入 write(fd,str,off,oldlen)不等长替换 findall at close;接龙 open(p,"rw").write("x")、f.read()、f.findall()、f.close();数字fd/裸参数/已close 一律用法错</pre>
 <footer>依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405</footer></main>
 </body></html>
-unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
-歧义消解: = → assign_stmt;( 或 . → postfix;;/NL/EOF/)/,/then/else/fi/done/} → expr_stmt;其它 → bare_cmd
