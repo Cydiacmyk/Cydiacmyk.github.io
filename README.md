@@ -10,7 +10,7 @@ pre{padding:14px;white-space:pre-wrap;word-break:break-word;background:#20162f;c
 <header><b>dgh官方网站</b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU 10.0</small></header>
 <main><div class=hero><span class=k>✦ THE OFFICIAL HOME OF DGH ✦</span><h1>dgh官方网站</h1>
 <p>纯 C99 静态链接脚本语言：真 socket、真 syscall、自带模块与交替解析器，不依赖 shell、不 dlopen。</p>
-<a class=btn id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-96347ffb98486dc9545121acfed401a3/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1796896800%3B2660896800&q-key-time=1796896800%3B2660896800&q-header-list=host&q-url-param-list=&q-signature=4b6d17d4d69ce6d825f82bb24793698ccd999ae1">↓ 下载源码</a>
+<a class=btn id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-c7923c6b12f9cea9b28bdf906cca59d1/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1796979600%3B2660979600&q-key-time=1796979600%3B2660979600&q-header-list=host&q-url-param-list=&q-signature=a13d9a2975c4875010ff653b09979a701c771992">↓ 下载源码</a>
 <p class=hint>点击自动跳转到 dgh-language.tar.xz 源码直链（含 Makefile、spec.md、examples、全部模块）</p></div>
 <h2>语法总览 · 全部形态与变体（spec.md v1）</h2>
 <pre>【1】词法/值/转义
