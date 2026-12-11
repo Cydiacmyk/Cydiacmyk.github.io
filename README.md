@@ -1,8 +1,13 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><title>dgh官方网站</title><style>body{margin:0;color:#2b1c3d;font:14px/1.7 sans-serif;background:radial-gradient(circle at 15% 5%,#ffd9ec,transparent 40%),radial-gradient(circle at 85% 20%,#e5daff,transparent 42%),linear-gradient(160deg,#fff8fc,#faf7ff,#fff9fc)}
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<title>dgh官方网站</title>
+<style>body{margin:0;color:#2b1c3d;font:14px/1.7 sans-serif;background:radial-gradient(circle at 15% 5%,#ffd9ec,transparent 40%),radial-gradient(circle at 85% 20%,#e5daff,transparent 42%),linear-gradient(160deg,#fff8fc,#faf7ff,#fff9fc)}
 header{padding:10px;text-align:center;background:#ffffffbb}b{background:linear-gradient(90deg,#ff4f9a,#8b6cf0);background-clip:text;color:transparent}
 main{max-width:860px;margin:auto;padding:0 14px 50px}.hero{text-align:center;padding:58px 0 28px}h1{margin:18px 0 8px;font-size:clamp(34px,7vw,60px);background:linear-gradient(100deg,#2b1c3d,#ff4f9a,#8b6cf0);background-clip:text;color:transparent}
 .btn{display:inline-block;margin:22px 0 0;padding:16px 42px;border-radius:99px;color:#fff;font-size:17px;text-decoration:none;background:linear-gradient(135deg,#ff4f9a,#ff7ab6,#ffa8cf)}
-pre{padding:14px;overflow:auto;background:#20162f;color:#efe6f7;border-radius:12px;font:12px/1.7 monospace}footer{text-align:center;color:#9b8aa8;font-size:12px;padding:26px 0 44px}</style><body>
+pre{padding:14px;overflow:auto;background:#20162f;color:#efe6f7;border-radius:12px;font:12px/1.7 monospace}footer{text-align:center;color:#9b8aa8;font-size:12px;padding:26px 0 44px}</style>
+</head><body>
 <header><b>dgh官方网站</b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU 10.0</small></header>
 <main><div class=hero><span class=k>✦ THE OFFICIAL HOME OF DGH ✦</span><h1>dgh官方网站</h1>
 <p>纯 C99 静态链接脚本语言：真 socket、真 syscall、自带模块与交替解析器，不依赖 shell、不 dlopen。</p>
