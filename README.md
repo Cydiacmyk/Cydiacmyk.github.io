@@ -5,11 +5,12 @@
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ff8ec433 1px,transparent 1px) 0 0/24px 24px}
 #lang{position:absolute;left:-9999px}
 #switch{position:fixed;top:10px;left:10px;z-index:9;padding:7px 14px;border:1px solid #ffb3d2;border-radius:99px;background:#fff;color:#e0468c;font:13px sans-serif;cursor:pointer;box-shadow:0 2px 10px #ff5fa233}
-.i-e{display:none}#lang:checked~* .i-z{display:none}#lang:checked~* .i-e{display:inline}
+.t::before{content:attr(data-z)}
+#lang:checked~* .t::before,#lang:checked~label.t::before{content:attr(data-e)}
 #lang:checked~*:not(pre){font-family:Arial,Helvetica,sans-serif}
 header{text-align:center;padding:10px;background:#fff9}
 h1{text-align:center;font-size:clamp(32px,7vw,58px);margin:16px 0 8px;background:linear-gradient(100deg,#2b1c3d,#ff4f9a,#8b6cf0);background-clip:text;color:transparent}
-.hero{text-align:center;padding:30px 0 22px}main{max-width:880px;margin:auto;padding:0 14px 40px}
+.hero{text-align:center;padding:30px 0 22px}main{max-width:880px;margin:auto;padding:0 14px 40px}.k{margin:0}
 .btn{position:relative;display:inline-block;margin:16px 0 0;padding:16px 42px;border-radius:99px;color:#fff;font-size:17px;text-decoration:none;background:linear-gradient(135deg,#ff4f9a,#ff7ab6,#ffa8cf);box-shadow:0 14px 32px #ff5fa255;overflow:hidden}
 .btn:after{content:"";position:absolute;top:-60%;left:-40%;width:36%;height:220%;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:rotate(22deg);animation:sh 3.6s infinite}@keyframes sh{0%,60%{left:-40%}100%{left:140%}}
 h2{border-bottom:1px solid #f0d8e8;padding-bottom:6px}
@@ -18,14 +19,14 @@ pre.en{display:none}#lang:checked~main pre.zh{display:none}#lang:checked~main pr
 footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
 </head><body>
 <input type=checkbox id=lang>
-<label id=switch for=lang title="切换语言 / Switch language"><span class=i-z>EN</span><span class=i-e>ZH</span></label>
-<header><b><span class=i-z>dgh官方网站</span><span class=i-e>dgh Official Site</span></b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU 10.0</small></header>
-<main><div class=hero><span class=k>✦ THE OFFICIAL HOME OF DGH ✦</span>
-<h1><span class=i-z>dgh官方网站</span><span class=i-e>dgh Official Site</span></h1>
-<p><span class=i-z>纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。</span><span class=i-e>Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers.</span></p>
-<a class=btn id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-6c5fd6e4552cc8951219a271e18cb70d/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797134400%3B2661134400&q-key-time=1797134400%3B2661134400&q-header-list=host&q-url-param-list=&q-signature=c40dc281e2386ce4a53e49a9e42fd677a5ce237b"><span class=i-z>↓ 下载源码</span><span class=i-e>↓ Download Source</span></a>
-<p class=hint><span class=i-z>点击跳转到新版 dgh-language.tar.xz 源码直链</span><span class=i-e>Jumps to the latest dgh-language.tar.xz source tarball</span></p></div>
-<h2><span class=i-z>语法总览 · 全部形态与变体（spec.md v1）</span><span class=i-e>Syntax Reference · All Forms & Variants (spec.md v1)</span></h2>
+<label id="switch" class=t for=lang title="Switch language" data-z="EN" data-e="ZH"></label>
+<header><b class=t data-z="dgh官方网站" data-e="dgh Official Site"></b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU 10.0</small></header>
+<main><div class=hero><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
+<h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
+<p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-6c5fd6e4552cc8951219a271e18cb70d/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797134400%3B2661134400&q-key-time=1797134400%3B2661134400&q-header-list=host&q-url-param-list=&q-signature=c40dc281e2386ce4a53e49a9e42fd677a5ce237b" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
+<h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <pre class=zh>【1】词法 / 注释 / 记号 / glob
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= 不是续字符,x=1 切成赋值)
 整数 digit+ | 浮点 1.5 / -9.8 / 1e3 (T_NUM / A_NUM) | 布尔 true false | 自身pid $$ | 变量 $name ${name}
@@ -436,5 +437,5 @@ with DGH_TLS_TIMEOUT_MS (default 10000) and tls12_rec_peek / tls12_wait, neither
   if timeout 6 is not triggered and the process exits 1, it did not hang
 regression: make check now has 878 assertions, 0 compile warnings; covers all three peek kinds on files/alias/socket,
   TLS timeout, and https downloads still working after plaintext/silent connections</pre>
-<footer><span class=i-z>依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405</span><span class=i-e>Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405</span></footer></main>
+<footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
