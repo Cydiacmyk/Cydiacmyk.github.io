@@ -24,7 +24,7 @@ footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
 <main><div class=hero><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-6c5fd6e4552cc8951219a271e18cb70d/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797134400%3B2661134400&q-key-time=1797134400%3B2661134400&q-header-list=host&q-url-param-list=&q-signature=c40dc281e2386ce4a53e49a9e42fd677a5ce237b" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-67455f829145a30318ae2d6ec7e4f908/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797246000%3B2661246000&q-key-time=1797246000%3B2661246000&q-header-list=host&q-url-param-list=&q-signature=522c6595f5acb04fa4161b47a8fd5f425bac3a64" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -44,10 +44,10 @@ print("""跨行 "引号" '和' 换行都原样;只有连续三个同类引号收
 glob /* /etc/* *.txt ? [abc] [a-z] ** 仅句首/(/,/|后,字符串/注释/乘除不展开
 值: null int·bool num(double) dict(有序键值) str(含\0) file module fn list
 【4】完整 EBNF（v1，所有语句形态）
-program := stmt* EOFstmt := let_stmt | fn_stmt | for_stmt | if_stmt | import_stmt | from_stmt | icud_stmt | return_stmt | assign_stmt | call_stmt | bare_cmd | expr_stmt
+program := stmt* EOF
+stmt := let_stmt | fn_stmt | for_stmt | if_stmt | import_stmt | from_stmt | icud_stmt | return_stmt | assign_stmt | call_stmt | bare_cmd | expr_stmt
 stmt_sep := ";" | NEWLINE
-let_stmt := "let" ident "=" expr          assign_stmt := ident "=" expr
-fn_stmt := "fn" ident "(" [ ident { "," ident } ] ")" ( "{" block "}" | block )
+let_stmt := "let" ident "=" expr          assign_stmt := ident "=" exprfn_stmt := "fn" ident "(" [ ident { "," ident } ] ")" ( "{" block "}" | block )
 return_stmt := "return" [ expr ]
 for_stmt := "for" ident "in" &lt;命令字节串> [ ";" ] "do" block "done"
 if_stmt := "if" [ "(" ] expr [ ")" ] [ ";" ] [ "then" ] block [ "else" block ] [ "fi" ]
@@ -106,10 +106,10 @@ mtk 子命令白名单: devices set-da set-handshake frame brom download downloa
 【8】本版新增（纯 C，零第三方库；features.inc / features2.inc / usb_flash.inc 由 src/dgh.c 单点 #include）
 JSON(纯C递归下降): json_parse / json_valid / json_encode / json_type / json_keys / json_get(v,"a.b.0"点分路径);object→V_DICT有序字典,小数→V_NUM(浮点字面量 3.14 / -9.8),数组→list,\uXXXX与代理对,深度≤64;at(对象,"键")取值,len(对象)给键数;失败报字节位置
 HMAC/PBKDF2/SHA: sha1 sha256 sha512(默认hex,"raw"原始字节) hmac("sha256",key,msg) pbkdf2(pw,salt,iter,dklen,"sha256") 纯C对照RFC/Python标准向量;hex_encode hex_decode byte(s,i) chr(n)
-浮点物理/tick: V_NUM 承载 double;phys_now phys_vec phys_add phys_scale phys_dot phys_norm phys_gravity phys_spring phys_step phys_verlet phys_collide phys_energy(欧拉/Verlet/弹簧/碰撞);tick_start(Hz)真pthread,tick_wait(ms),tick_count(),tick_stop();线程只计时不回调解释器JPEG baseline 编码器: jpeg_encode(rgb24, 宽, 高 [, 质量]) 纯 C 完成 RGB→YCbCr、4:2:0 下采样、8×8 FDCT、质量缩放量化、zigzag、标准 Huffman 熵编码与 0xFF 字节填充,产出完整 JFIF;不依赖 libjpeg / libm
+浮点物理/tick: V_NUM 承载 double;phys_now phys_vec phys_add phys_scale phys_dot phys_norm phys_gravity phys_spring phys_step phys_verlet phys_collide phys_energy(欧拉/Verlet/弹簧/碰撞);tick_start(Hz)真pthread,tick_wait(ms),tick_count(),tick_stop();线程只计时不回调解释器
+JPEG baseline 编码器: jpeg_encode(rgb24, 宽, 高 [, 质量]) 纯 C 完成 RGB→YCbCr、4:2:0 下采样、8×8 FDCT、质量缩放量化、zigzag、标准 Huffman 熵编码与 0xFF 字节填充,产出完整 JFIF;不依赖 libjpeg / libm
 UDP: net_udp_bind / net_udp_recvfrom / net_udp_sendto / net_poll(poll(2)),只认 IPv4 点分字面量
-电源: poweroff() 无参、sync() 后 reboot(2) 的 RB_POWER_OFF;reboot() 用 RB_AUTOBOOT;带任何参数报用法错 2;需要 CAP_SYS_BOOT,无权限如实报 EPERM,绝不「假关机」
-dnsdgh报文: 桥接+ID校验+多上游failover+全超时回SERVFAIL(RCODE=2);dns_id dns_flags dns_qname dns_qtype dns_qclass dns_servfail dns_info dns_query probe
+电源: poweroff() 无参、sync() 后 reboot(2) 的 RB_POWER_OFF;reboot() 用 RB_AUTOBOOT;带任何参数报用法错 2;需要 CAP_SYS_BOOT,无权限如实报 EPERM,绝不「假关机」dnsdgh报文: 桥接+ID校验+多上游failover+全超时回SERVFAIL(RCODE=2);dns_id dns_flags dns_qname dns_qtype dns_qclass dns_servfail dns_info dns_query probe
 DNS 代理模块 dnsdgh: full dnsdgh; dnsdgh.serve("5353,5354", "8.8.8.8,1.1.1.1,114.114.114.114", 100, 1500)
 【9】其余内建 / 启动参数 / 环境 / 诊断
 输出/求值: print(...) eval(源码) len str int status() sleep(sec) exit(码) which(cmd)
@@ -170,7 +170,7 @@ run_command("echo bg > /tmp/bg.out &amp;")        :@ 末尾 &amp; 后台,不阻�
   接口: tls12_client_start tls12_server_accept tls12_app_send tls12_app_recv tls12_close tls12_is_tls_fd tls_self_test() tls_key_test(PEM)
 http_server 的 https 模式（serve 新增 o1/o2/o3 选项解析 --https 与 --ssl=）:
 full http_server
-http_server.serve(8443, "./", 10000, '--https', '--ssl=证书与私钥合一.pem')回归: make check 现 878 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP
+http_server.serve(8443, "./", 10000, '--https', '--ssl=证书与私钥合一.pem')
 【12】v5 修复：peek 与握手不卡死
 peek / net_peek 是非破坏性窥视,三种句柄都支持:
 let f = open("/tmp/x.txt", "r")
@@ -179,8 +179,7 @@ let c = net_accept(l)
 print(peek(c, 8, 3000))                  :@ GET /x H，缓冲不动
 print(net_recv(c, 16384))                :@ 仍是完整请求
 print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀，不移动消费指针
-  参数 peek(conn [, 最大字节数 [, 等待毫秒]]);等待毫秒默认 0 表示不等待,poll 限时,超时/无数据返回空串
-  socket 走 recv(MSG_PEEK|MSG_DONTWAIT);普通文件走 pread(fd,...,0);TLS fd 走 tls12_app_peek,从解密缓存里给前缀但不消费
+  参数 peek(conn [, 最大字节数 [, 等待毫秒]]);等待毫秒默认 0 表示不等待,poll 限时,超时/无数据返回空串socket 走 recv(MSG_PEEK|MSG_DONTWAIT);普通文件走 pread(fd,...,0);TLS fd 走 tls12_app_peek,从解密缓存里给前缀但不消费
   内建登记: peek(句柄 [, 最大字节数 [, 等待毫秒]]) -> str  (* net_peek 别名;MSG_PEEK / pread / TLS 缓存 *)
 超时/peek 实现组(spec §11 表): tls12_timeout_ms tls12_now_ms tls12_wait tls12_rec_peek tls12_read_exact(fd,...,timeout) tls12_app_fill tls12_app_peek bif_net_peek
   记录头先 poll + MSG_PEEK 验类型(明文立即判非法),每次 recv 前 poll 限时;DGH_TLS_TIMEOUT_MS 默认 10000
@@ -192,7 +191,41 @@ print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀，不移�
   timeout 6 不触发、进程以 1 退出,就是没卡死
 回归: make check 现 878 项断言,编译 0 警告;含文件/别名/socket 三种 peek、TLS 超时、明文+静默连接后 https 服务仍可下载的防卡死闭环
 http_server 日志: hs_set_log_file("access.log") hs_log_text() hs_log_count() DGH_HTTP_ACCESS_LOG;Range 返回 206 + Content-Range + Accept-Ranges
-install.sh: ./install.sh 默认 PREFIX=/usr/local;PREFIX=/data/local/tmp ./install.sh;装后任意目录可 full dnsdgh / full http_server</pre>
+install.sh: ./install.sh 默认 PREFIX=/usr/local;PREFIX=/data/local/tmp ./install.sh;装后任意目录可 full dnsdgh / full http_server
+【13】v6 新特性：官方 7-Zip SDK / UnRAR 公开源码 / setuid / url_decode / stb_image
+7zfile(动作, 归档, ...) 接官方 7-Zip C SDK（源码随包 src/7z/,桥接 src/sevenzip_sdk.c）:
+7zfile("c", "a.7z", "src.dat")          :@ 生成标准 7z,系统 7z 可校验
+7zfile("x", "a.7z", "outdir")           :@ 解到目录并逐字节还原
+7zfile("t", "a.7z")                     :@ 列出条目名
+  系统 7z 生成的多层/中文/二进制归档也能解,双向互通,绝不调用外部 7z;7z_create / 7z_extract / 7z_list 在 src/codec.inc
+  断言: 7zfile t 列出系统归档的中文条目 中文.txt
+rarfile(动作, 归档, ...) 的 x/t 接 RARLAB 公开 UnRAR 源码（src/unrar/,C++11 官方 makefile 清单,桥接 src/rar_sdk.cpp）:
+rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ 真 RAR5 固实归档
+rarfile("t", "tests/data/rar3-solid.rar")                           :@ 列出真 RAR 条目
+rarfile("c", "/tmp/a.rar", "/tmp/in.dat"); rarfile("x", "/tmp/a.rar", "/tmp/out.dat")
+  真 RAR1.5/2/3/5 固实归档都能解;c 因压缩源码未公开仍是自有单流容器,解时先试 UnRAR 再回落;不调用 rar / unrar
+setuid(uid [, gid]) 先 setgid(2) 再 setuid(2):
+setuid(0, 0)            :@ 非 root 报 EPERM 运行时错(码1),说明 CAP_SETUID
+setuid("root")          :@ 支持整数与 "root";setuid() 无参报用法错 2
+unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ 用户命名空间内真调 syscall 返回 0
+url_decode(s) 百分号解码（%XX -> 字节,+ 不转空格,URL path 语义）:
+print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ 全防v20.0.zip
+download("http://127.0.0.1:8080/%E5%85%A8%E9%98%B2v20.0.zip?q-sig=abc%3Bdef")
+duo_download("http://127.0.0.1:8080/%E5%85%A8%E9%98%B2v20.0.zip", "out=...,threads=2")
+  download / duo_download 推导文件名时自动调用: 百分号 URL 落地成中文文件名,query 不进文件名;http_server 也用它还原请求路径
+下载日志 dg_log: 默认 stderr;DGH_DOWNLOAD_LOG=路径 追加(O_APPEND 单次 write);DGH_NO_DOWNLOAD_LOG=1 关闭
+  请求/分块/汇总都记,含 dgh-download 前缀、GET 与字节数、duo_download 完成
+img_preview 升级 stb_image 全格式解码（src/stb_image.h + src/stb_impl.c 独立编译单元）:
+  stbi_load_from_memory 统一输出 RGB24: JPEG / PNG / GIF / BMP / TGA / PSD / HDR / PIC / PNM 及动画首帧;兜底自有 PNG/PPM/BMP 解码
+  gui mime 表新增 .jpe .svgz .avif .ico .tif .tiff .tga .psd .hdr .ppm .pgm .pnm .apng .heic .jxl
+  未识别格式仍明确报错并建议 img_preview(路径,"gui")
+print(1e3 + 1) -> 1001                  :@ 科学计数不受标识符合成影响
+Makefile 与构建（纯 C99 主体 + C++ 编译器只负责链接）:
+  SDKOBJ := src/sevenzip_sdk.o src/stb_impl.o src/rar_sdk.o + UnRAR 官方 OBJECTS/LIB_OBJ 清单(45 个 .cpp)
+  musl 交叉: make CC=aarch64-linux-musl-gcc  :@ 真静态 ELF
+  make | make CC=clang | make CPPFLAGS=-DDGH_MODULE_ROOT_DEFAULT='"/path/to/modules"' | make check | make android
+install.sh: 先 rm -f dgh 保证新 -D 宏真烧进二进制,再 make CPPFLAGS="-DDGH_MODULE_ROOT_DEFAULT=\"$HERE/modules\""
+回归: make check 878 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP</pre>
 <pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
 >> / :>>  REPL prompt (ignored in scripts, legacy :>> kept); statement separator: NEWLINE or ;;comments/blank lines/prompts = empty stmt
@@ -206,8 +239,7 @@ glob bare words: /* /etc/* *.txt ? [abc] [a-z] [!a] multi-segment gt/*/*.txt ** 
 print("double ' single")   print('single " double')
 print("""multi-line "quotes" 'and' newlines verbatim; only three same quotes close""")   print('''triple single likewise''')
 escapes (lexer restores real bytes, Str carries length, \0 and 0xFF never truncate):
-  \n \t \r \a \b \f \v \e \E \\ \" \' \$ \xHH(1-2) \NNN(1-3 octal&lt;=255) \0 \uXXXX(surrogate pairs)
-colors (expand to real ANSI SGR, read up to m): \c[31m \c[0m \c[1;32m \c[31m]
+  \n \t \r \a \b \f \v \e \E \\ \" \' \$ \xHH(1-2) \NNN(1-3 octal&lt;=255) \0 \uXXXX(surrogate pairs)colors (expand to real ANSI SGR, read up to m): \c[31m \c[0m \c[1;32m \c[31m]
   \c[red] \c[reset] \c[bold] \c[#ff0000] \c[#f00] \c[bg:blue] \c[bg#0000ff]
   \C[...] \color[...] \colour[...] synonyms; bare \c = \c[reset]; \e[31m / \x1b[31m equivalent
   DGH_NO_COLOR=1 strips colors; unknown color / bad #RRGGBB -> syntax error 2
@@ -231,7 +263,8 @@ for_stmt := "for" ident "in" &lt;command bytes> [ ";" ] "do" block "done"
 if_stmt := "if" [ "(" ] expr [ ")" ] [ ";" ] [ "then" ] block [ "else" block ] [ "fi" ]
 import_stmt := ("full" | "iull" | "import") ident
 from_stmt := "from" ident "import" ident { "," ident }
-icud_stmt := "#icud" &lt;path>call_stmt := call_expr                          (* top-level call, result discarded *)
+icud_stmt := "#icud" &lt;path>
+call_stmt := call_expr                          (* top-level call, result discarded *)
 bare_cmd := ident WS+ &lt;raw text up to ";" or NEWLINE>   (* auto-wrapped into run_command("raw") *)
 expr_stmt := expr                               call_expr := postfix
 postfix := primary { "." ident | "(" [ arglist ] ")" }     arglist := expr { "," expr }
@@ -265,8 +298,7 @@ def add(a,b):                      :@ colon + indented block, ends when indentat
 def g(x) { return $x + 1 }         :@ legacy form kept; --n and rd/pratt/alt modes all apply
 return          |  return 127      :@ no value / top-level integer code = process exit code
 exit(127) | exit("127") | code="127"; exit(code) | exit("abc") -> usage error 2 | exit() -> 0
-while is a reserved token but v1 has no while_stmt: loop with for or recursion (e.g. serve_loop)
-[6] Modules / Packages / #icud / Commands / Pipes — variants
+while is a reserved token but v1 has no while_stmt: loop with for or recursion (e.g. serve_loop)[6] Modules / Packages / #icud / Commands / Pipes — variants
 full os                       :@ binds namespace os; os.system("id"), $os.system("id")
 iull http_server              :@ exact synonym of full
 import http_server            :@ third form; http_server.hs_mime_of("a.png")
@@ -285,7 +317,8 @@ print("40+2") | eval(pipe)                     :@ any expr on right, left bound 
 pipe precedence: || &lt; | &lt; &amp;&amp;; rd/pratt/alt modes byte-identical; left side captured to tempfile, longjmp never wedges stdout
 $(echo hi) | $(echo '40+2') -> 42 | $(echo 'let q=77'); print(q) -> 77 | literal \$(id) does not execute
 redirection (parsed in dgh, never sh -c): > file >file | >> file | 2> file 2>> file | >&amp;* >&amp;1 2>&amp;1 merge | >&amp;2
-  > inside quotes not parsed; foo2>bar not misread; filename * literal; command not found -> 127resolve: DGH_PATH (if set, only it) -> /debug_ramdisk/{su,magisk,resetprop} -> stat-filtered dir table -> /apex/*/bin live scan -> busybox fallback
+  > inside quotes not parsed; foo2>bar not misread; filename * literal; command not found -> 127
+resolve: DGH_PATH (if set, only it) -> /debug_ramdisk/{su,magisk,resetprop} -> stat-filtered dir table -> /apex/*/bin live scan -> busybox fallback
 child: fork+execve, never system/popen/sh; envp only PATH and DGH=1; glob uses own opendir+fnmatch (not glibc glob(3))
 [7] fastboot() / mtk(): real USB protocol layer (independent builtins, no command fallback)
 legacy flash_iface() + g_flash_log registration implementation deleted entirely. bif_fastboot_real / bif_mtk_real
@@ -314,8 +347,7 @@ mtk flow: set-da injects vendor DA path, set-handshake injects BROM handshake by
 [8] New builtins (pure C, zero third-party libs; features.inc / features2.inc / usb_flash.inc single #include in src/dgh.c)
 JSON (pure C recursive descent): json_parse / json_valid / json_encode / json_type / json_keys / json_get(v,"a.b.0" dotted path);
   object -> V_DICT ordered dictionary, decimal -> V_NUM (new value type and float literal, write 3.14 / -9.8 directly), array -> list,
-HMAC / PBKDF2 / SHA: sha1 sha256 sha512 (lowercase hex by default, "raw" gives raw bytes) hmac("sha256",key,msg)
-  pbkdf2(pw,salt,iter,dklen,"sha256") all pure C, checked against RFC/Python vectors (incl. PBKDF2 4096 rounds);
+HMAC / PBKDF2 / SHA: sha1 sha256 sha512 (lowercase hex by default, "raw" gives raw bytes) hmac("sha256",key,msg)pbkdf2(pw,salt,iter,dklen,"sha256") all pure C, checked against RFC/Python vectors (incl. PBKDF2 4096 rounds);
   hex_encode hex_decode byte(s,i) chr(n) for binary protocols
 float physics &amp; tick thread: V_NUM carries double; phys_now phys_vec phys_add phys_scale phys_dot phys_norm phys_gravity
   phys_spring phys_step phys_verlet phys_collide phys_energy cover semi-implicit Euler, Velocity Verlet, damped spring, 1-D elastic
@@ -332,12 +364,13 @@ dnsdgh module: full dnsdgh; dnsdgh.serve("5353,5354", "8.8.8.8,1.1.1.1,114.114.1
   up to 4 UDP ports polled by net_poll at once; serve_tcp() handles RFC 1035 2-byte length-prefixed TCP DNS
   bridging: client packet forwarded verbatim upstream, response ID checked before relaying; multi-upstream failover,
   all-timeout returns a constructed SERVFAIL (RCODE=2), never hangs
-  parsers: dns_id dns_flags dns_qname (label chain &amp; compression pointers) dns_qtype dns_qclass dns_servfaildns_info (returns a JSON object) dns_query probe
+  parsers: dns_id dns_flags dns_qname (label chain &amp; compression pointers) dns_qtype dns_qclass dns_servfail
+  dns_info (returns a JSON object) dns_query probe
   examples/dnsdgh.dgh is the CLI entry; tests use three pure-dgh processes end-to-end
 other low-level changes: + joining two byte strings now uses Str.n length, embedded \0 no longer truncated by C strings;
   lexer gained float literals (1.5 / -9.8 / 1e3) with A_NUM / T_NUM AST nodes shared by all three parse modes' primary();
   V_DICT / V_NUM entered the value system: v_copy / v_free / v_truthy / v_cstr / len() / at() / top-level echo / A_BIN all support them;
-  17 examples, 10 runnable modules (incl. server.dgh v3.1 and dnsdgh.dgh); Makefile still cc -static src/dgh.c src/cmdpath.c, 0 NEEDED/INTERP
+  17 examples, 10 runnable modules (incl. server.dgh v3.1 and dnsdgh.dgh); Makefile builds SDK objects and links with CXX, 0 NEEDED/INTERP
 [9] Other builtins / CLI / Modes / Env / Diagnostics
 output/eval: print(...) eval(src) len str int status() sleep(sec) exit(code) which(cmd)
 cmd/process: run_command run_cammand system cd cwd kill(pid[,sig][,"--no-preserve-0"]) SIG* SIGKILL(pid) sigkill(pid) getpid geteuid
@@ -360,8 +393,7 @@ TLS (pure C ASN.1 DER / X.509 recursive descent, src/tls_cert.inc): tls_cert_par
   sha1_fingerprint sha256_fingerprint der_bytes is_ca extensions (each with oid/name/critical/bytes) san valid_now
   helpers: tls_cert_chain (split PEM bundle) tls_cert_fingerprint (sha1/sha256/sha512) tls_cert_pem_to_der /
   tls_cert_der_to_pem (round trip) tls_cert_check (really checks field completeness + validity period + basic constraints)
-  e.g. let c = tls_cert_parse(open("cert.pem","r").read()); print(at(c,"subject"), at(c,"sha256_fingerprint"))
-download / duo_download (src/download.inc):
+  e.g. let c = tls_cert_parse(open("cert.pem","r").read()); print(at(c,"subject"), at(c,"sha256_fingerprint"))download / duo_download (src/download.inc):
   download("http://127.0.0.1:8080/big.bin")              :@ saved as big.bin, returns byte count
   download("http://host/a.bin", "/tmp/save.bin")          :@ second arg is directly the save path
   download("http://host/a.bin", "out=/tmp/s.bin,timeout=8000")
@@ -387,7 +419,8 @@ print(f(4))                      :@ 12
 EOF
 image preview img_preview(path[, mode[, width, height]]):
 img_preview("a.png")                       :@ default text, ASCII grayscale thumbnail
-img_preview("a.png", "ansi", 64, 24)       :@ no graphics but true-color ANSI half blocksimg_preview("a.png", "text", "size=2x2")   :@ size=widthxheight
+img_preview("a.png", "ansi", 64, 24)       :@ no graphics but true-color ANSI half blocks
+img_preview("a.png", "text", "size=2x2")   :@ size=widthxheight
 img_preview("a.png", "gui")                :@ generates a.png.preview.html and returns its path
 grep(pattern, source [, options...]) (POSIX ERE, regex.h, pure C, never forks grep):
 grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
@@ -413,7 +446,6 @@ full http_server
 http_server.serve(8443, "./", 10000, '--https', '--ssl=cert-and-key.pem')
 misc: src/extras.inc holds image preview / grep / __import__; src/tls12.inc is single #include'd by features.inc;
   hs_set_log_file("access.log") / hs_log_text() / hs_log_count() / DGH_HTTP_ACCESS_LOG  :@ access log
-make check: 878 assertions, 0 compile warnings, still statically linked, 0 NEEDED/INTERP
 [12] v5 fix: peek and non-blocking handshake
 peek / net_peek is non-destructive peeking, supported on all three handle kinds:
 let f = open("/tmp/x.txt", "r")
@@ -425,8 +457,7 @@ print(peek(tls_conn, 16))                :@ decrypted TLS plaintext prefix, cons
   signature peek(conn [, max bytes [, wait ms]]); wait ms defaults to 0 (no wait), poll-bound, timeout/no data -> empty string
   socket uses recv(MSG_PEEK|MSG_DONTWAIT); plain file uses pread(fd,...,0); TLS fd uses tls12_app_peek, giving a prefix
   from the decrypted cache without consuming it
-  builtin: peek(conn [, max bytes [, wait ms]]) -> str  (* net_peek alias; MSG_PEEK / pread / TLS cache *)
-timeout/peek group (spec section 11): tls12_timeout_ms tls12_now_ms tls12_wait tls12_rec_peek tls12_read_exact(fd,...,timeout) tls12_app_fill tls12_app_peek bif_net_peek
+  builtin: peek(conn [, max bytes [, wait ms]]) -> str  (* net_peek alias; MSG_PEEK / pread / TLS cache *)timeout/peek group (spec section 11): tls12_timeout_ms tls12_now_ms tls12_wait tls12_rec_peek tls12_read_exact(fd,...,timeout) tls12_app_fill tls12_app_peek bif_net_peek
   record header does poll + MSG_PEEK to check type (plaintext rejected immediately), every recv preceded by a timed poll;
   DGH_TLS_TIMEOUT_MS defaults to 10000
   decrypted app data goes into a cache, peek does not consume / recv does; hs_next fails on alert, CCS bounded, step cap 64
@@ -436,6 +467,47 @@ with DGH_TLS_TIMEOUT_MS (default 10000) and tls12_rec_peek / tls12_wait, neither
   verify: DGH_TLS_TIMEOUT_MS=400 timeout 6 ./dgh -e 'download("https://127.0.0.1:port/x")'
   if timeout 6 is not triggered and the process exits 1, it did not hang
 regression: make check now has 878 assertions, 0 compile warnings; covers all three peek kinds on files/alias/socket,
-  TLS timeout, and https downloads still working after plaintext/silent connections</pre>
+  TLS timeout, and https downloads still working after plaintext/silent connections
+[13] v6 new: official 7-Zip SDK / UnRAR source / setuid / url_decode / stb_image
+7zfile(action, archive, ...) uses the official 7-Zip C SDK (bundled src/7z/, bridge src/sevenzip_sdk.c):
+7zfile("c", "a.7z", "src.dat")          :@ standard 7z, system 7z can verify
+7zfile("x", "a.7z", "outdir")           :@ extract to dir, byte-identical
+7zfile("t", "a.7z")                     :@ list entry names
+  system-7z archives with nested dirs, Chinese names and binary files also extract; two-way interop,
+  never calls external 7z; 7z_create / 7z_extract / 7z_list in src/codec.inc
+rarfile(action, archive, ...) x/t use RARLAB's public UnRAR source (src/unrar/, C++11 official makefile
+  object list, bridge src/rar_sdk.cpp):
+rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ real RAR5 solid archive
+rarfile("t", "tests/data/rar3-solid.rar")                           :@ list real RAR entries
+rarfile("c", "/tmp/a.rar", "/tmp/in.dat"); rarfile("x", "/tmp/a.rar", "/tmp/out.dat")
+  real RAR1.5/2/3/5 solid archives all extract; c is still the own single-stream container (compression
+  source not public); x tries UnRAR first then falls back; never calls rar / unrar
+setuid(uid [, gid]) calls setgid(2) then setuid(2):
+setuid(0, 0)            :@ non-root -> EPERM runtime error (code 1), message mentions CAP_SETUID
+setuid("root")          :@ accepts integer or "root"; setuid() with no args -> usage error 2
+unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ real syscall in user namespace returns 0
+url_decode(s) percent-decoding (%XX -> byte, + is NOT a space, URL path semantics):
+print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ UTF-8 Chinese filename restored
+download("http://127.0.0.1:8080/%E5%85%A8%E9%98%B2v20.0.zip?q-sig=abc%3Bdef")
+duo_download("http://127.0.0.1:8080/%E5%85%A8%E9%98%B2v20.0.zip", "out=...,threads=2")
+  download / duo_download call it automatically when deriving the filename: a percent-encoded URL lands
+  as a Chinese filename, query never enters it; http_server uses it for request paths too
+download log dg_log: defaults to stderr; DGH_DOWNLOAD_LOG=path appends (O_APPEND single write);
+  DGH_NO_DOWNLOAD_LOG=1 disables; requests/chunks/summaries logged with dgh-download prefix, GET,
+  byte counts and the duo_download completion summary
+img_preview upgraded to stb_image full-format decoding (src/stb_image.h + src/stb_impl.c, separate unit):
+  stbi_load_from_memory -> unified RGB24: JPEG / PNG / GIF / BMP / TGA / PSD / HDR / PIC / PNM and
+  first frame of animations; own PNG/PPM/BMP decoder as fallback
+  gui mime table adds .jpe .svgz .avif .ico .tif .tiff .tga .psd .hdr .ppm .pgm .pnm .apng .heic .jxl
+  unrecognized formats still error explicitly and suggest img_preview(path,"gui")
+print(1e3 + 1) -> 1001                  :@ scientific notation unaffected by identifier merging
+Makefile and build (pure C99 core, C++ compiler links only):
+  SDKOBJ := src/sevenzip_sdk.o src/stb_impl.o src/rar_sdk.o + UnRAR official OBJECTS/LIB_OBJ list (45 .cpp)
+  make CC=aarch64-linux-musl-gcc  :@ musl cross, true static ELF
+  assertion: 7zfile t lists a Chinese-named entry from a system archive
+  make | make CC=clang | make CPPFLAGS=-DDGH_MODULE_ROOT_DEFAULT='"/path/to/modules"' | make check | make android
+install.sh: rm -f dgh first so the new -D macro is really burned in, then
+  make CPPFLAGS="-DDGH_MODULE_ROOT_DEFAULT=\"$HERE/modules\""
+regression: make check 878 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP</pre>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
