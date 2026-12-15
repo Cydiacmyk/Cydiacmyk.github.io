@@ -24,7 +24,7 @@ footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
 <main><div class=hero><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-67455f829145a30318ae2d6ec7e4f908/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797246000%3B2661246000&q-key-time=1797246000%3B2661246000&q-header-list=host&q-url-param-list=&q-signature=522c6595f5acb04fa4161b47a8fd5f425bac3a64" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-865c36ed43882129abf563b82ef1f462/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1797332400%3B2661332400&q-key-time=1797332400%3B2661332400&q-header-list=host&q-url-param-list=&q-signature=bb14c3ada4a6d2acd9d3230720a11c0ea4e18589" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -225,7 +225,28 @@ Makefile 与构建（纯 C99 主体 + C++ 编译器只负责链接）:
   musl 交叉: make CC=aarch64-linux-musl-gcc  :@ 真静态 ELF
   make | make CC=clang | make CPPFLAGS=-DDGH_MODULE_ROOT_DEFAULT='"/path/to/modules"' | make check | make android
 install.sh: 先 rm -f dgh 保证新 -D 宏真烧进二进制,再 make CPPFLAGS="-DDGH_MODULE_ROOT_DEFAULT=\"$HERE/modules\""
-回归: make check 878 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP</pre>
+回归: make check 878 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP
+【14】v7 新特性：zstfile 接真 zstd / mke2fs 纯 C ext4 / download --sha 校验
+zstfile 接 7-Zip 源码包内 zstd 段（src/7z/zstd/,zstd 1.6.0 lib,桥接 src/zstd_sdk.c）:
+zstfile("c", "a.zst", "in.dat")     :@ 真 FSE/Huffman 压缩帧,系统 zstd -t / -dc 可读
+zstfile("x", "a.zst", "out.dat")    :@ 流式解压,兼容 Content Size 未知/多帧/字典帧
+zstfile("t", "a.zst")               :@ 列表
+  压缩走 zstd_compress*.c / fse_compress.c / huf_compress.c(ZSTD_compress level 9),解压走 ZSTD_decompressStream + sink 回调交给 codec.inc 的 CBuf
+  与系统 zstd 双向互通: zstfile c 产物 zstd -t 能校验;zstd -1~-19、随机二进制、多帧都能被 zstfile x 逐字节解出
+  旧「只解 Raw/RLE block」限制已删除;不调外部 zstd、不链接 libzstd;Makefile ZSTD_LIB_C 23 个 .c + xxhash.o,-DZSTD_DISABLE_ASM
+mke2fs(类型, 设备/镜像) 纯 C ext4 格式化（src/mke2fs.inc）:
+mke2fs("ext4", "/tmp/img")          :@ 写超级块/块组描述符/位图/inode 表/根目录与 lost+found,返回块数
+mke2fs()                            :@ 无参报用法错 2;mke2fs("xfs","/tmp/x") 不支持的类型报用法错 2
+  块大小 1024,每块组 8192 块,inode 256 字节;不启用 64BIT/METADATA_CSUM/EXTENTS,用 HUGE_FILE/DIR_NLINK 只读兼容特性让工具识别成 ext4
+  普通文件按现有大小格式化,块设备走 BLKGETSIZE64 ioctl;pwrite 落盘;绝不 fork/execve/popen,不调用系统 mke2fs / mkfs.ext4
+  交叉验证: fsck.ext4 -fn 零错误,dumpe2fs 识别 extent / huge_file 特性,多种镜像尺寸 fsck 干净
+download / duo_download 的 --sha=hex 下载后校验（src/download.inc 的 dg_verify_sha）:
+download("http://host/f.bin", "--sha=64位hex")                        :@ 校验通过写「校验通过」日志
+download("http://host/f.bin", "out=bad.bin,--sha=0000...")           :@ 不符报「期望 / 实得」运行时错 1,不删文件
+duo_download("http://host/f.bin", "out=duo.bin,threads=4,--sha=sha256:64位hex")
+  按长度自动识别 sha1(40)/sha256(64)/sha512(128),或 sha1:/sha256:/sha512:/sha2: 前缀;也接受 --sha1=/--sha256=/--sha512=
+  长度不合法(如 --sha=deadbeef)报用法错 2;复用 features.inc 的纯 C 摘要 dg_digest,失败写日志;duo 分块合并后才校验
+回归: make check 907 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP;新增覆盖 zstd 双向互通、mke2fs fsck 交叉、--sha 正确/不符/长度错/duo 分块</pre>
 <pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
 >> / :>>  REPL prompt (ignored in scripts, legacy :>> kept); statement separator: NEWLINE or ;;comments/blank lines/prompts = empty stmt
@@ -508,6 +529,36 @@ Makefile and build (pure C99 core, C++ compiler links only):
   make | make CC=clang | make CPPFLAGS=-DDGH_MODULE_ROOT_DEFAULT='"/path/to/modules"' | make check | make android
 install.sh: rm -f dgh first so the new -D macro is really burned in, then
   make CPPFLAGS="-DDGH_MODULE_ROOT_DEFAULT=\"$HERE/modules\""
-regression: make check 878 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP</pre>
+regression: make check 878 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP
+[14] v7 new: real zstd for zstfile / pure C ext4 mke2fs / download --sha
+zstfile now uses the zstd section of the 7-Zip source (src/7z/zstd/, zstd 1.6.0 lib, bridge src/zstd_sdk.c):
+zstfile("c", "a.zst", "in.dat")     :@ real FSE/Huffman frame, system zstd -t / -dc can read
+zstfile("x", "a.zst", "out.dat")    :@ streaming decompress, unknown content size / multi-frame / dict frames
+zstfile("t", "a.zst")               :@ list
+  compression via zstd_compress*.c / fse_compress.c / huf_compress.c (ZSTD_compress level 9); decompression
+  via ZSTD_decompressStream + a sink callback into codec.inc's CBuf
+  two-way interop with system zstd: zstd -t verifies dgh output; zstd -1..-19 levels, random binary and
+  multi-frame archives all decompress byte-identically through zstfile x
+  the old "Raw/RLE block only" limit is gone; no external zstd, no libzstd link; Makefile ZSTD_LIB_C has
+  23 .c files plus xxhash.o, built with -DZSTD_DISABLE_ASM
+mke2fs(type, device/image) pure C ext4 formatter (src/mke2fs.inc):
+mke2fs("ext4", "/tmp/img")          :@ writes superblock, group descriptors, bitmaps, inode table,
+                                       root dir and lost+found; returns block count
+mke2fs()                            :@ no args -> usage error 2; mke2fs("xfs","/tmp/x") -> usage error 2
+  1024-byte blocks, 8192 blocks per group, 256-byte inodes; 64BIT / METADATA_CSUM / EXTENTS disabled;
+  HUGE_FILE / DIR_NLINK read-only compat features let tools identify it as ext4
+  plain files formatted at current size, block devices via BLKGETSIZE64 ioctl; pwrite to disk;
+  never fork/execve/popen, never calls system mke2fs / mkfs.ext4
+  cross-checked: fsck.ext4 -fn reports zero errors, dumpe2fs shows extent / huge_file, several image sizes clean
+download / duo_download --sha=hex post-download verification (dg_verify_sha in src/download.inc):
+download("http://host/f.bin", "--sha=64-hex")                        :@ logs "校验通过" on success
+download("http://host/f.bin", "out=bad.bin,--sha=0000...")           :@ mismatch -> runtime error 1
+duo_download("http://host/f.bin", "out=duo.bin,threads=4,--sha=sha256:64-hex")
+  algorithm auto-detected by length: sha1(40) / sha256(64) / sha512(128), or sha1:/sha256:/sha512:/sha2:
+  prefixes; --sha1=/--sha256=/--sha512= also accepted
+  bad length (e.g. --sha=deadbeef) -> usage error 2; reuses the pure C dg_digest from features.inc;
+  mismatch logs "expected / actual", keeps the file; duo verifies after chunks are merged
+regression: make check 907 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP;
+  new coverage: zstd two-way interop, mke2fs fsck cross-check, --sha ok/mismatch/bad-length/duo chunks</pre>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
