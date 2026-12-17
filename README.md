@@ -246,7 +246,39 @@ download("http://host/f.bin", "out=bad.bin,--sha=0000...")           :@ 不符�
 duo_download("http://host/f.bin", "out=duo.bin,threads=4,--sha=sha256:64位hex")
   按长度自动识别 sha1(40)/sha256(64)/sha512(128),或 sha1:/sha256:/sha512:/sha2: 前缀;也接受 --sha1=/--sha256=/--sha512=
   长度不合法(如 --sha=deadbeef)报用法错 2;复用 features.inc 的纯 C 摘要 dg_digest,失败写日志;duo 分块合并后才校验
-回归: make check 907 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP;新增覆盖 zstd 双向互通、mke2fs fsck 交叉、--sha 正确/不符/长度错/duo 分块</pre>
+回归: make check 907 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP;新增覆盖 zstd 双向互通、mke2fs fsck 交叉、--sha 正确/不符/长度错/duo 分块
+【15】v8 新特性：mke2fs 三类型 / diff / video_preview / window / $() 回归 shell 语义
+新接口集中在 src/extras2.inc（由 features.inc 单点包含,在 extras.inc 之后可复用 img_text / img_load;纯 libc,0 外部命令、0 第三方库链接）
+mke2fs 支持 ext4 / ext3 / ext2（src/mke2fs.inc）:
+mke2fs("ext4", "/tmp/a.img")        :@ ext4 带 extents
+mke2fs("ext3", "/tmp/b.img")        :@ 真 JBD2 journal:inode 8、1024 块、完整间接映射
+mke2fs("ext2", "/tmp/c.img")        :@ 干净特性集,不混入 has_journal / extent
+  三种 fsck.ext3 -fn 零错误;dumpe2fs 的 ext3 有 has_journal 与 Journal inode: 8;file 识别 ext3 filesystem;mke2fs() 无参/不支持类型仍报用法错 2
+diff(文件A, 文件B [, "-q"][, "-i"]) unified 风格逐行差异（LCS,纯 C）:
+print(diff("a.txt", "b.txt"))                    :@ --- a.txt / +++ b.txt / @@ -行,数 +行,数 @@ / -旧行 / +新行,context=2
+print(len(diff("a.txt", "a.txt")))               :@ 相同返回空串
+print(diff("a.txt", "b.txt", "-q"))              :@ 只给「不同」
+print(diff("a.bin", "b.bin", "-i"))              :@ 忽略大小写;支持含 NUL 的二进制逐字节切行
+diff("x")                                       :@ 少参数报用法错 2
+video_preview(路径 [, "text"|"ansi"|"gui" [, 宽, 高]])（GIF / AVI-MJPEG 首帧真解码）:
+video_preview("a.gif", "text")                   :@ ASCII 首帧 + 元数据「格式: GIF 动画」
+video_preview("a.gif", "ansi", 20, 8)            :@ 真彩 ANSI 半块 + 尺寸参数
+video_preview("a.gif", "gui")                    :@ 生成内嵌视频的 HTML 页
+video_preview("a.avi", "text")                   :@ 「格式: AVI (MJPG)」+ MJPEG 首帧 ASCII 缩略图
+video_preview("a.mp4", "text")                   :@ MP4/MOV/MKV 等容器给元数据,由 gui 内嵌 <video> 播放
+video_preview("/tmp/no_such_video", "gui")       :@ 不存在报运行时错 1
+window(动作, ...) 终端 ANSI 彩色窗口 + 图形 HTML 页（不链接 GUI 库）:
+window("make", "开挂要坐牢", "blue"); window("add", "上一句是开挂要坐牢", "green")   :@ 电脑版
+window("make", "media", "手机窗口", "blue")     :@ 手机版:同时生成 HTML 媒体窗口页
+window("show")                                   :@ 重绘;window("html") 返回 HTML 路径;window("clear") 清空
+  DGH_WINDOW_HTML=win.html 指定输出路径;DGH_NO_COLOR=1 去色;颜色 blue/green/red/yellow/cyan/magenta/white/black/gray/orange/purple
+  window("add","x") 未 make 就 add 报用法错 2;window("badact") 未知动作报用法错 2
+语义变化: $() 改回 shell 语义,命令 stdout 原样插入文本,不再当 dgh 源码执行
+print("$(echo 40+2)")        :@ 40+2
+print("user=$(echo box)")    :@ user=box
+  dgh.c 里 run_source_capture / src_is_executable 源码执行实现已移除
+管道与接龙补充: open(a).read() | open(b).write() 把左侧文本传给 write;链式 open(p).write() 自动按写模式创建文件
+回归: make check 967 项断言,编译 0 警告,仍是 statically linked 与 0 个 NEEDED/INTERP</pre>
 <pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
 >> / :>>  REPL prompt (ignored in scripts, legacy :>> kept); statement separator: NEWLINE or ;;comments/blank lines/prompts = empty stmt
@@ -559,6 +591,43 @@ duo_download("http://host/f.bin", "out=duo.bin,threads=4,--sha=sha256:64-hex")
   bad length (e.g. --sha=deadbeef) -> usage error 2; reuses the pure C dg_digest from features.inc;
   mismatch logs "expected / actual", keeps the file; duo verifies after chunks are merged
 regression: make check 907 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP;
-  new coverage: zstd two-way interop, mke2fs fsck cross-check, --sha ok/mismatch/bad-length/duo chunks</pre>
+  new coverage: zstd two-way interop, mke2fs fsck cross-check, --sha ok/mismatch/bad-length/duo chunks
+[15] v8 new: mke2fs 3 types / diff / video_preview / window / $() back to shell semantics
+new builtins live in src/extras2.inc (single #include by features.inc, after extras.inc, reusing img_text /
+  img_load; pure libc, 0 external commands, 0 third-party libs)
+mke2fs supports ext4 / ext3 / ext2 (src/mke2fs.inc):
+mke2fs("ext4", "/tmp/a.img")        :@ ext4 with extents
+mke2fs("ext3", "/tmp/b.img")        :@ real JBD2 journal: inode 8, 1024 blocks, full indirect mapping
+mke2fs("ext2", "/tmp/c.img")        :@ clean feature set, no has_journal / extent
+  all three pass fsck.ext3 -fn with zero errors; dumpe2fs on ext3 shows has_journal and Journal inode: 8;
+  file reports ext3 filesystem; mke2fs() / unsupported type still give usage error 2
+diff(fileA, fileB [, "-q"][, "-i"]) unified line diff (LCS, pure C):
+print(diff("a.txt", "b.txt"))                    :@ --- a.txt / +++ b.txt / @@ -line,count +line,count @@ / -old / +new, context=2
+print(len(diff("a.txt", "a.txt")))               :@ identical files -> empty string
+print(diff("a.txt", "b.txt", "-q"))              :@ brief: just "different"
+print(diff("a.bin", "b.bin", "-i"))              :@ ignore case; handles binary with NUL, split by bytes
+diff("x")                                       :@ too few args -> usage error 2
+video_preview(path [, "text"|"ansi"|"gui" [, w, h]]) (real first-frame decode for GIF / AVI-MJPEG):
+video_preview("a.gif", "text")                   :@ ASCII first frame + metadata "format: GIF animation"
+video_preview("a.gif", "ansi", 20, 8)            :@ true-color ANSI half blocks + size args
+video_preview("a.gif", "gui")                    :@ generates an HTML page with embedded video
+video_preview("a.avi", "text")                   :@ "format: AVI (MJPG)" + ASCII thumbnail of MJPEG first frame
+video_preview("a.mp4", "text")                   :@ MP4/MOV/MKV containers give metadata, gui embeds <video>
+video_preview("/tmp/no_such_video", "gui")       :@ missing file -> runtime error 1
+window(action, ...) ANSI colored terminal window + graphical HTML page (no GUI library linked):
+window("make", "title", "blue"); window("add", "a line", "green")   :@ desktop form
+window("make", "media", "phone title", "blue")  :@ phone form: also generates an HTML media window page
+window("show")                                   :@ redraw; window("html") returns the HTML path; window("clear") clears
+  DGH_WINDOW_HTML=win.html sets output path; DGH_NO_COLOR=1 strips colors; colors blue/green/red/yellow/
+  cyan/magenta/white/black/gray/orange/purple
+  window("add","x") before make -> usage error 2; window("badact") unknown action -> usage error 2
+semantic change: $() is back to shell semantics, command stdout inserted as plain text, no longer executed
+  as dgh source
+print("$(echo 40+2)")        :@ 40+2
+print("user=$(echo box)")    :@ user=box
+  run_source_capture / src_is_executable source-execution code removed from dgh.c
+pipe/chaining notes: open(a).read() | open(b).write() passes the left-side text to write;
+  chained open(p).write() creates the file in write mode automatically
+regression: make check 967 assertions, 0 compile warnings, still statically linked with 0 NEEDED/INTERP</pre>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
