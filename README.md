@@ -367,7 +367,7 @@ wine_syntax.sh + wine_cases/ 10 组全部语法用例逐字节比对期望输出
   同一脚本还复验 download/duo_download 的 302 与 500、kill/pkill 探测与 -f 真结束、irm 全套夹具
   @W@ 替换为 Z: 临时目录,固定目录长度避免 diff-len 断言字节漂移;wine 首次启动先 warm-up 一次
 Makefile 编译加速: 生成 src/unrar/rar.hpp.gch（GCC 同目录自动采用）,48 个 C++ 单元每单元从近 100 秒降到约 1.5 秒;order-only 依赖避免 PCH 更新触发全量重编;官方编译单元清单一个不少,Windows 版 Makefile.win 同一做法
-回归: make check 1128 项断言（README 未改）,编译 0 警告;版本号仍 dgh-GNU v20.0</pre></div>
+回归: make check 1128 项断言（README 未改）,编译 0 警告;版本号仍 dgh-GNU v20.0 </pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= is not a joiner, x=1 becomes assignment)
@@ -739,6 +739,6 @@ wine_syntax.sh + wine_cases/ 10 groups of full-syntax cases, byte-compared again
 Makefile build speedup: generate src/unrar/rar.hpp.gch (GCC auto-adopts in the same dir); the 48 C++ units drop
   from nearly 100 s each to about 1.5 s; order-only dependency avoids PCH updates triggering a full rebuild;
   the official unit list is untouched and Makefile.win uses the same trick
-regression: make check 1128 assertions (README unchanged), 0 compile warnings; version still dgh-GNU v20.0</pre></div>
+regression: make check 1128 assertions (README unchanged), 0 compile warnings; version still dgh-GNU v20.0 </pre></div>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
