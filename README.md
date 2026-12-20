@@ -334,6 +334,39 @@ wine_syntax.sh + wine_cases/ 10 组全部语法用例逐字节比对期望输出
   同一脚本还复验 download/duo_download 的 302 与 500、kill/pkill 探测与 -f 真结束、irm 全套夹具
   @W@ 替换为 Z: 临时目录,固定目录长度避免 diff-len 断言字节漂移;wine 首次启动先 warm-up 一次
 Makefile 编译加速: 生成 src/unrar/rar.hpp.gch（GCC 同目录自动采用）,48 个 C++ 单元每单元从近 100 秒降到约 1.5 秒;order-only 依赖避免 PCH 更新触发全量重编;官方编译单元清单一个不少,Windows 版 Makefile.win 同一做法
+回归: make check 1128 项断言（README 未改）,编译 0 警告;版本号仍 dgh-GNU v20.0
+【19】v12 新特性：pkill() / irm() 上传 / Windows 进程与控制台 / wine 全语法复验
+pkill(子串, 信号 [, "-f"/"--force"])（src/pkill.inc,由 features.inc 单点包含）:
+pkill("dgh_zzz_no_such_proc", "SIGKILL")  :@ 0 命中返回 0
+pkill("x", 9) / pkill("x", "SIGKILL") / pkill("x", "KILL") / pkill("x", "9")  :@ 信号与 kill() 共用 sig_by_name
+pkill("marker", 0, "-f")                  :@ sig=0 只探测不发送,目标进程仍存活
+pkill("pk_target.dgh", 9, "--force")      :@ -f / --force 改按完整命令行子串匹配并真结束进程
+  按进程名匹配: Linux /proc/<pid>/comm、Windows exe 名;-f 时 Linux 拼 cmdline、Windows 读 PEB 命令行
+  解释器自身 pid 永远排除（防 pkill("dgh") 自杀）;0 处外部命令（不调系统 pkill / taskkill）
+  pkill() 无参 / 非整数非信号名 / 未知选项 -z / 未知信号 NOSUCHSIG 均报用法错 2
+irm(链接, 文件路径 [, 选项串])（src/download.inc,把本地文件 POST 给服务器,返回成功发出的字节数）:
+irm("https://example.com/upload", "/path/f.zip")               :@ 位置参数
+irm("url=https://example.com/upload", "file=/path/f.zip")     :@ Python 风格关键字
+irm("https://example.com/upload", "/path/f.zip", "raw=1")     :@ 裸字节 + X-Filename 头
+irm("https://example.com/upload", "/path/f.zip", "--sha=64位hex")  :@ 上传前校验本地文件
+irm("url=.../upload", "file=..."); print("done")               :@ ; 一行多语句
+  默认 multipart/form-data（字段名 file,文件名取 basename,文件名里引号/换行会替换）;field=payload 改字段名
+  http:// 明文、https:// 走完整 TLS 1.2;选项 timeout= / redirects= / field= / --sha=
+  与 download 对称: 共用连接层、TLS 记录层、状态码检查、302 重定向解析、DGH_DOWNLOAD_LOG 日志
+  非 2xx 报运行时错并写日志（含响应正文）;重定向次数用尽拒绝把跳板响应当成功
+  本地夹具实测: multipart 与 raw=1 都返回 4096 且服务端逐字节一致,文件名 dgh_irm_src.bin;302 跟随、500 拒绝、--sha 正确 rc=0/不符报错、field=payload、https 真 TLS 1.2 均通过
+Windows 版进程/控制台真实现（与 Linux 版同一份内建源码）:
+  kill() / SIGKILL(pid) / pkill(): OpenProcess + TerminateProcess 真结束进程,非零信号统一强制结束(退出码沿用信号编号),sig=0 只探测存在性
+  pkill 用 CreateToolhelp32Snapshot 枚举,-f/--force 经 NtQueryInformationProcess 读 PEB 完整命令行;只调系统 DLL,不调 taskkill.exe
+  win_console.c: SetConsoleOutputCP(CP_UTF8) / ENABLE_VIRTUAL_TERMINAL_PROCESSING / atexit 恢复;dgh_win/src/dgh.c 接 dgh_win_console_init 与 g_ansi_ok;Makefile.win 编入 win_console.o
+  win_power.c / win_proc.c 同步编入;irm() 在 Windows 版同样是同一份 src/download.inc
+wine_syntax.sh + wine_cases/ 10 组全部语法用例逐字节比对期望输出:
+  g1_syntax(算术/fn/def/class/eval/三引号/转义/颜色/管道) g2_file(findall/splice/diff-len/url_decode/grep/peek)
+  g3_archive(zip/7z/zst/gz/bz2/xz/z/rar/tar/tgz) g4_hash(sha/hmac/pbkdf2/b64/b32/hex/json) g5_media(jpeg/img_preview/video_preview/window)
+  g6_net(tls 自测 69c4e0d8...) g7_platform(setuid) g8_misc(模块/import/json/setcwd) g9_cmd(替换/管道/重定向) g10_more(os/patch/dnsdgh/http_server/json/diff)
+  同一脚本还复验 download/duo_download 的 302 与 500、kill/pkill 探测与 -f 真结束、irm 全套夹具
+  @W@ 替换为 Z: 临时目录,固定目录长度避免 diff-len 断言字节漂移;wine 首次启动先 warm-up 一次
+Makefile 编译加速: 生成 src/unrar/rar.hpp.gch（GCC 同目录自动采用）,48 个 C++ 单元每单元从近 100 秒降到约 1.5 秒;order-only 依赖避免 PCH 更新触发全量重编;官方编译单元清单一个不少,Windows 版 Makefile.win 同一做法
 回归: make check 1128 项断言（README 未改）,编译 0 警告;版本号仍 dgh-GNU v20.0</pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
@@ -625,6 +658,47 @@ tests/run.sh static: no stub / WinUSB control+bulk / SetupAPI /
   mtk("download-flash",...) reports "MediaTek USB device not found"
   fb_cmd/mtk_frame shared / 0 external commands / wine_usb.sh bundled
 honest limit: no real USB in wine; control/bulk round-trips and real flashing unverified
+[19] v12 new: pkill() / irm() upload / Windows process + console / wine full-syntax re-check
+pkill(substring, signal [, "-f"/"--force"]) (src/pkill.inc, single #include by features.inc):
+pkill("dgh_zzz_no_such_proc", "SIGKILL")  :@ 0 matches -> 0
+pkill("x", 9) / pkill("x", "SIGKILL") / pkill("x", "KILL") / pkill("x", "9")  :@ signal shares sig_by_name with kill()
+pkill("marker", 0, "-f")                  :@ sig=0 probes only, target stays alive
+pkill("pk_target.dgh", 9, "--force")      :@ -f / --force switches to full-command-line match and really ends the process
+  name match: Linux /proc/<pid>/comm, Windows exe name; -f joins cmdline (Linux) or reads PEB (Windows)
+  interpreter's own pid always excluded (so pkill("dgh") cannot kill itself); 0 external commands (no system pkill / taskkill)
+  pkill() with no args / non-int non-signal-name / unknown option -z / unknown signal NOSUCHSIG -> usage error 2
+irm(url, file path [, option string]) (src/download.inc, POSTs a local file, returns bytes sent):
+irm("https://example.com/upload", "/path/f.zip")               :@ positional args
+irm("url=https://example.com/upload", "file=/path/f.zip")     :@ Python-style keyword args
+irm("https://example.com/upload", "/path/f.zip", "raw=1")     :@ raw bytes + X-Filename header
+irm("https://example.com/upload", "/path/f.zip", "--sha=64-hex")  :@ verify the local file BEFORE upload
+irm("url=.../upload", "file=..."); print("done")               :@ ; multiple statements on one line
+  default multipart/form-data (field name file, filename = basename; quotes/newlines in filename replaced);
+  field=payload changes the field name
+  http:// plaintext, https:// full TLS 1.2; options timeout= / redirects= / field= / --sha=
+  symmetric with download: shared connection layer, TLS record layer, status check, 302 redirect parsing, DGH_DOWNLOAD_LOG
+  non-2xx -> runtime error plus log (with response body); redirects exhausted -> refuses to treat the hop page as success
+  local fixture: multipart and raw=1 both return 4096 with byte-identical server side, filename dgh_irm_src.bin;
+  302 follow, 500 reject, --sha correct rc=0 / mismatch error, field=payload, https real TLS 1.2 all pass
+Windows build process/console really implemented (same builtin sources as Linux):
+  kill() / SIGKILL(pid) / pkill(): OpenProcess + TerminateProcess really ends the process, non-zero signals all
+  force-terminate (exit code keeps the signal number), sig=0 probes existence only
+  pkill enumerates with CreateToolhelp32Snapshot, -f/--force reads the PEB full command line via
+  NtQueryInformationProcess; system DLLs only, never taskkill.exe
+  win_console.c: SetConsoleOutputCP(CP_UTF8) / ENABLE_VIRTUAL_TERMINAL_PROCESSING / atexit restore;
+  dgh_win/src/dgh.c wires dgh_win_console_init and g_ansi_ok; Makefile.win compiles win_console.o
+  win_power.c / win_proc.c compiled in too; irm() on Windows is the same src/download.inc
+wine_syntax.sh + wine_cases/ 10 groups of full-syntax cases, byte-compared against expected output:
+  g1_syntax (arith/fn/def/class/eval/triple quotes/escapes/color/pipe) g2_file (findall/splice/diff-len/url_decode/grep/peek)
+  g3_archive (zip/7z/zst/gz/bz2/xz/z/rar/tar/tgz) g4_hash (sha/hmac/pbkdf2/b64/b32/hex/json)
+  g5_media (jpeg/img_preview/video_preview/window) g6_net (tls self-test 69c4e0d8...) g7_platform (setuid)
+  g8_misc (module/import/json/setcwd) g9_cmd (subst/pipe/redirect) g10_more (os/patch/dnsdgh/http_server/json/diff)
+  same script also checks download/duo_download 302 + 500, kill/pkill probe and -f real termination, the full irm fixture
+  @W@ replaced by a Z: temp dir, fixed dir length avoids diff-len byte drift; wine warm-up before assertions
+Makefile build speedup: generate src/unrar/rar.hpp.gch (GCC auto-adopts in the same dir); the 48 C++ units drop
+  from nearly 100 s each to about 1.5 s; order-only dependency avoids PCH updates triggering a full rebuild;
+  the official unit list is untouched and Makefile.win uses the same trick
+regression: make check 1128 assertions (README unchanged), 0 compile warnings; version still dgh-GNU v20.0
 [19] v12 new: pkill() / irm() upload / Windows process + console / wine full-syntax re-check
 pkill(substring, signal [, "-f"/"--force"]) (src/pkill.inc, single #include by features.inc):
 pkill("dgh_zzz_no_such_proc", "SIGKILL")  :@ 0 matches -> 0
