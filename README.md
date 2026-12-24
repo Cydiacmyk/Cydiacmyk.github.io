@@ -26,7 +26,7 @@ footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
 <main><div class=hero><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-2e611bbb9eef89be1a161330b664062b/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798106400%3B2662106400&q-key-time=1798106400%3B2662106400&q-header-list=host&q-url-param-list=&q-signature=47ba84fccc9359538c39f03381aaf85277d0abd0" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-5274a9b8dc2d207cc014e11a596876df/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798113600%3B2662113600&q-key-time=1798113600%3B2662113600&q-header-list=host&q-url-param-list=&q-signature=4f390fa5885082837ad2100c2903c572b0b073b8" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <div class="code zh" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -34,23 +34,20 @@ ident := [A-Za-z_][A-Za-z0-9_/-]*  (= 不是续字符,x=1 切成赋值)
 字符串 4 种: "…" '…' """…""" '''…'''
 符号: ( ) { } , ; . : = == != &lt; > &lt;= >= + - * / % &amp;&amp; || ! |
 【2】字符串 / 转义 / 颜色 / NULL
-print("""跨行 "引号" '和' 换行都原样;只有连续三个同类引号收尾""")   print('''三单引号同理''')
 裸 NULL 与字符串内独立词 NULL→单个 0x00 字节;\$(id) 不执行;未闭合三引号报「三引号字符串未闭合」
 【3】变量 / 插值 / 表达式 / 值体系
-优先级(低→高): || &lt; | &lt; &amp;&amp; &lt; == != &lt; > &lt;= >= &lt; + - &lt; * / % &lt; ! 一元- ( )
-glob /* /etc/* *.txt ? [abc] [a-z] ** 仅句首/(/,/|后,字符串/注释/乘除不展开
-值: null int·bool num(double) dict(有序键值) str(含\0) file module fn list
 【4】完整 EBNF（v1，所有语句形态）
 program := stmt* EOF
 stmt := let_stmt | fn_stmt | for_stmt | if_stmt | import_stmt | from_stmt | icud_stmt | return_stmt | assign_stmt | call_stmt | bare_cmd | expr_stmt
 stmt_sep := ";" | NEWLINE
-let_stmt := "let" ident "=" expr          assign_stmt := ident "=" exprreturn_stmt := "return" [ expr ]
+let_stmt := "let" ident "=" expr          assign_stmt := ident "=" expr
+fn_stmt := "fn" ident "(" [ ident { "," ident } ] ")" ( "{" block "}" | block )
+return_stmt := "return" [ expr ]
 for_stmt := "for" ident "in" &lt;命令字节串> [ ";" ] "do" block "done"
 if_stmt := "if" [ "(" ] expr [ ")" ] [ ";" ] [ "then" ] block [ "else" block ] [ "fi" ]
 import_stmt := ("full" | "iull" | "import") ident
 from_stmt := "from" ident "import" ident { "," ident }
-icud_stmt := "#icud" &lt;路径>
-bare_cmd := ident WS+ &lt;到 ";" 或 NEWLINE 的原文>   (* 自动包成 run_command("原文") *)
+icud_stmt := "#icud" &lt;路径>bare_cmd := ident WS+ &lt;到 ";" 或 NEWLINE 的原文>   (* 自动包成 run_command("原文") *)
 expr_stmt := expr                               call_expr := postfix
 postfix := primary { "." ident | "(" [ arglist ] ")" }     arglist := expr { "," expr }
 primary := integer | num | self_pid | varref | string | "true" | "false" | ident | "(" expr ")" | "-" unary | "!" unary
@@ -81,7 +78,6 @@ return          |  return 127      :@ 无值 / 顶层整数码=进程退出码
 full os                       :@ 绑定命名空间 os;os.system("id")、$os.system("id")
 import http_server            :@ 第三种写法;http_server.hs_mime_of("a.png")
 from os import system, get_env :@ 只摘符号进当前作用域;system("echo ok")
-#icud examples/sub.dgh | #icud "带空格的路径.dgh" | #icud "$dir/helper.dgh"
 print("id") | run_command()
 print("40+2") | eval(pipe)                     :@ 无参=左侧文本本身是命令串
 【7】fastboot() / mtk()：真 USB 协议层（独立内建，不走命令回退）
@@ -94,10 +90,8 @@ print("40+2") | eval(pipe)                     :@ 无参=左侧文本本身是�
   reboot reboot-bootloader reboot-recovery continue
 【9】其余内建 / 启动参数 / 环境 / 诊断
 【10】v3 新特性：TLS 证书 / download / duo_download / 服务端日志与 Range
-download / duo_download(src/download.inc):
   download("http://127.0.0.1:8080/big.bin")              :@ 存成 big.bin,返回字节数
   download("http://host/a.bin", "/tmp/save.bin")          :@ 第二参数直接是保存路径
-  download("http://host/a.bin", "out=/tmp/s.bin,timeout=8000")
   duo_download("http://host/big.bin", "out=/tmp/b.bin,threads=4")
 【11】v4 新语法演示与举例（完整 TLS 1.2 / class / 标准输入 / 图片预览 / grep / 命令扩展）
 class（Python 风格,新增 T_CLASS token 与 V_INST 值类型）:
@@ -113,7 +107,6 @@ __import__("base64") 返回模块对象,与 full base64 共用同一份模块缓
 let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=
 标准输入当脚本（文件名 -）:
 dgh - &lt;&lt;'EOF'
-def f(x){ return x*3 }
 print(f(4))                      :@ 12
 EOF
 图片预览 img_preview(路径[,模式[,宽,高]]):
@@ -126,9 +119,9 @@ grep("^a", "abc\ndef", "-n", "-v")             :@ [2:def]
 grep("^foo", "/tmp/log.txt", "-c")             :@ 只给计数
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ 行列表作源
 run_command("echo /tmp/*.txt")                :@ argv 层展开成多个参数
-run_command("echo /tmp/**/*.txt")             :@ ** 递归(可匹配 0 层)run_command("echo one &amp;&amp; echo two")           :@ 前段 rc=0 才继续,输出合并
+run_command("echo /tmp/**/*.txt")             :@ ** 递归(可匹配 0 层)
+run_command("echo one &amp;&amp; echo two")           :@ 前段 rc=0 才继续,输出合并
 run_command("echo bg > /tmp/bg.out &amp;")        :@ 末尾 &amp; 后台,不阻塞,stdout 去 /dev/null
-完整 TLS 1.2（src/tls12.inc 纯 C,零第三方库、零外部命令）:
 full http_server
 http_server.serve(8443, "./", 10000, '--https', '--ssl=证书与私钥合一.pem')
 【12】v5 修复：peek 与握手不卡死
@@ -137,8 +130,7 @@ let f = open("/tmp/x.txt", "r")
 print(peek(f, 3), f.read())              :@ ABC  ABCDEFG（不动文件偏移）
 let c = net_accept(l)
 print(peek(c, 8, 3000))                  :@ GET /x H，缓冲不动
-print(net_recv(c, 16384))                :@ 仍是完整请求
-print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀，不移动消费指针
+print(net_recv(c, 16384))                :@ 仍是完整请求print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀，不移动消费指针
   timeout 6 不触发、进程以 1 退出,就是没卡死
 【13】v6 新特性：官方 7-Zip SDK / UnRAR 公开源码 / setuid / url_decode / stb_image
 7zfile("c", "a.7z", "src.dat")          :@ 生成标准 7z,系统 7z 可校验
@@ -154,7 +146,6 @@ unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ 用户命名空间内�
 url_decode(s) 百分号解码（%XX -> 字节,+ 不转空格,URL path 语义）:
 print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ 全防v20.0.zip
 print(1e3 + 1) -> 1001                  :@ 科学计数不受标识符合成影响
-Makefile 与构建（纯 C99 主体 + C++ 编译器只负责链接）:
   musl 交叉: make CC=aarch64-linux-musl-gcc  :@ 真静态 ELF;Makefile SDKOBJ 清单
 【14】v7 新特性：zstfile 接真 zstd / mke2fs 纯 C ext4 / download --sha 校验
 zstfile("c", "a.zst", "in.dat")     :@ 真 FSE/Huffman 压缩帧,系统 zstd -t / -dc 可读
@@ -198,33 +189,26 @@ dgh -b main.dgh                   :@ → main.dghc
 dgh -b main.dgh out.bin          :@ 自定义名也按魔数识别
 dgh main.dghc                    :@ 按魔数直接执行,语义与直跑 .dgh 一致,getin() 参数照常
 dgh --n main.dghc                :@ 「dghc 字节码校验 OK」(fnv1a 校验)
-  dgh -b common.dghh 单独编译报用法错 2 且不产出
-dgh_win/ Windows 版（原生精简实现,随包预编译 dgh.exe）:
 语义修订: 未定义的变量 «HI» 报用法错 2;print(HI) 不再回退小写名
 回归补记: 三种 fsck.ext3 -fn 零错误
 【17】v10 新特性：版本号 v20.0 / getcwd-setcwd / Windows 版整套源码移植
 ./dgh --version                      :@ dgh-GNU v20.0
 ./dgh -v                            :@ 同上
-./dgh                               :@ 直接运行 REPL 先输出版本号 banner./dgh --login                       :@ 登录 banner 也是 v20.0
+./dgh                               :@ 直接运行 REPL 先输出版本号 banner
+./dgh --login                       :@ 登录 banner 也是 v20.0
 getcwd() / setcwd(路径) 显名接口（与 cwd() / cd() 同义）:
 print(getcwd())                     :@ 当前目录绝对路径
 let a=getcwd(); let b=cwd(); print($a == $b)   :@ 1
 setcwd("/tmp"); print(getcwd())     :@ /tmp
 cd("/tmp"); print(getcwd())         :@ /tmp
 setcwd("/no/such/dgh-cwd-dir")     :@ 不存在的目录报运行时错 1,诊断写明失败原因
-Windows 版 dgh_win/ 从精简实现改成整套源码复制再按平台改造:
 make -f Makefile.win                :@ → dgh.exe (PE32+ x86-64)
 make -f Makefile.win ARCH=32        :@ → dgh32.exe (PE32 i686)
 install.bat                         :@ 默认装到 %WINDIR%\System32\dgh.exe,装完任意目录敲 dgh 可用
-wine 6.0.3 在 Linux 沙盒实跑过 64 位 exe:
 【18】v11 新特性：Windows 版 fastboot()/mtk() 改成真 WinUSB 实现
-按「整套源码复制后再按平台改造」重做: 协议层与 Linux 版共用同一份代码
-  平台差异只落在枚举、打开、控制传输、bulk 读写四个原语;「仅在 Linux（usbfs）上可用」桩已删净
-Windows 原语走系统自带 WinUSB（0 第三方库链接）:
 绝不假装成功:
 print("usb:", usb_devices())                 :@ usb: []
-print("fb:", fastboot("devices"))            :@ fb: []
-print("mtk:", mtk("devices"))                :@ mtk: []
+print("fb:", fastboot("devices"))            :@ fb: []print("mtk:", mtk("devices"))                :@ mtk: []
 print(fastboot("encode","getvar:version"))  :@ encode: 6765747661723A76657273696F6E
 print(mtk("frame",216,0,"AB"))              :@ frame: 4D544B44000000D800000000000000024142
 print(mtk("set-handshake","a0","5f"))       :@ handshake: 0
@@ -241,8 +225,6 @@ irm("url=https://example.com/upload", "file=/path/f.zip")     :@ Python 风格�
 irm("https://example.com/upload", "/path/f.zip", "raw=1")     :@ 裸字节 + X-Filename 头
 irm("https://example.com/upload", "/path/f.zip", "--sha=64位hex")  :@ 上传前校验本地文件
 irm("url=.../upload", "file=..."); print("done")               :@ ; 一行多语句
-  非 2xx 报运行时错并写日志（含响应正文）;重定向次数用尽拒绝把跳板响应当成功
-Windows 版进程/控制台真实现（与 Linux 版同一份内建源码）:
 回归: make check 1128 项断言（README 未改）,编译 0 警告;版本号仍 dgh-GNU v20.0
 补录: net_listen / status() / open(a).read() | open(b).write()
 【20】v13 新特性：TLS 1.3 优先 / js_run / hosts / $% / killall / up_srv / 91 状态码
@@ -275,7 +257,8 @@ hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17（只校验权限与内容,不�
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
 补录: USBDEVFS_CONTROL / SDKOBJ / stb_image / .heic / src/rar_sdk.cpp / RAR1.5/2/3/5 / fsck.ext4 -fn
 补录: src/sevenzip_sdk.c / src/zstd_sdk.c / dg_verify_sha / tls12_rec_peek / tls12_client_start / hs_set_log_file
-补录: extras2.inc / last_status / \0\0 / print(HI) / SysWOW64 / q-sig=abc%3Bdef / fsck.ext3 -fn / JBD2补录: net_listen / DGH_PATH / status() / examples/hello.dgh / os.OS_VERSION / DGH_DOWNLOAD_LOG / --https
+补录: extras2.inc / last_status / \0\0 / print(HI) / SysWOW64 / q-sig=abc%3Bdef / fsck.ext3 -fn / JBD2
+补录: net_listen / DGH_PATH / status() / examples/hello.dgh / os.OS_VERSION / DGH_DOWNLOAD_LOG / --https
 补录: WinUsb_Initialize / WinUsb_ControlTransfer / WinUsb_ReadPipe / WinUsb_WritePipe / SetupDiGetClassDevsA
 补录: wine_usb.sh / fb_cmd / mtk_frame / fastboot 6353 / mtk 3725 / irm_srv / wine_cases / g1_syntax / g10_more
 补录: multipart / CreateToolhelp32Snapshot / OpenProcess / TerminateProcess / SetConsoleOutputCP / CP_UTF8
@@ -283,35 +266,39 @@ from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_V
 补录: dgh_irm_src.bin / 69c4e0d8 / hex_decode / byte(s,i) / chr(n) / QuickJS / JS_DetectModule
 补录: JS_EVAL_FLAG_ASYNC / DGH_HOSTS_PATH / mbedTLS / tls13.inc / 91 个 / hs_set_detail_log / hs_detail_log_text
 补录: hs_request_detail / CheckTokenMembership / AdjustTokenPrivileges / SetVolumeMountPointA
-补录: CreateSymbolicLinkA / FSCTL_GET_REPARSE_POINT / GetModuleFileNameA / @W@ / warm-up
-补录: tls_cert_parse / DGH_YIN_OUT / DGH_HTTP_DETAIL_QUIET / LogonUserA / ImpersonateLoggedOnUser / CreateProcessA / stbi_load_from_memory / DGH_TLS_TIMEOUT_MS / compat/ / ENOSYS / NtQueryInformationProcess / taskkill.exe / field=payload / tls_version / win_cred.c
+补录: CreateSymbolicLinkA / FSCTL_GET_REPARSE_POINT / GetModuleFileNameA / @W@ / warm-up补录: tls_cert_parse / DGH_YIN_OUT / DGH_HTTP_DETAIL_QUIET / LogonUserA / ImpersonateLoggedOnUser / CreateProcessA / stbi_load_from_memory / DGH_TLS_TIMEOUT_MS / compat/ / ENOSYS / NtQueryInformationProcess / taskkill.exe / field=payload / tls_version / win_cred.c
 补录: dg_tls_* / supported_versions / tls12.inc / .dghbak / $(命令)→stdout 原样文本插入 / 14 项断言
 【21】v14 新特性：yes 模块 / 归档真压缩 / soda-hkp-thnn / --proxy / 真弹窗 / 安装器
 yes 模块（modules/yes.dgh,Unix yes | cmd 的 dgh 版）:
 let l = yes.y() &amp;&amp; open(l,"l.txt",'rw').write("")
 print(confirm("覆盖?"))                       :@ 1
-归档层「全格式真压缩」（此前多处是合法容器装不压缩数据,本轮全换）:
 soda("T_cmd","true"); hkp("T_cmd"); print(thnn("T_cmd"))    :@ 0
 soda("T_e",50); print(hkp("T_e") + thnn("T_e"))             :@ 51
 hkp("nope")                                                  :@ 不存在任务运行时错 1
 print(time("--ji=0:0:1"))                                     :@ 1
 time("--ji=0:1:")                                             :@ 缺秒/格式错用法错 2
-  重定向每次重连、duo_download 每线程、TLS 降级重建连接都自动走代理
 补录: yes.y(n) / yes.n() / yes.confirm() / rb20_encode / method=0x33 UNP_VER=20 / 180000→1724 / 7z t
 补录: deflate_encode / Lzma2Enc.c / Lzma2Dec.c / RAR4 MARK-MAIN-FILE-ENDARC / gz=2071 xz=204 bz2=694
 补录: T_SODA/T_HKP/T_THNN 关键字 / pthread_join / --proxy= / CONNECT / socks5:// sok:// sok5:// socks:// / RFC1928
 补录: dgh-install.exe / dgh-install_32.exe / RT_RCDATA / C:\Windows\System32\dgh.exe / CREATE_NEW_CONSOLE / DGH_WIN_CMD_TIMEOUT_MS
 补录: XCreateSimpleWindow / XMapWindow / Xutf8DrawString / WindowManager.addView / TYPE_APPLICATION_OVERLAY / CreateWindowEx / WM_PAINT / SYSTEM_ALERT_WINDOW / DGH_WINDOW_TEXT / wine_syntax / setyin("100%")
-补录: unpack.o 依赖 unpack*.cpp 片段 / .bat .cmd → cmd.exe /c / .msi → msiexec.exe /i / SearchPathA / WOW64 / \\n -> 5c0a0a</pre></div>
+补录: unpack.o 依赖 unpack*.cpp 片段 / .bat .cmd → cmd.exe /c / .msi → msiexec.exe /i / SearchPathA / WOW64 / \\n -> 5c0a0a
+【22】v15 修复：X11 真窗口不再段错误 / clear 不再卡死
+Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","真窗口中文","blue")'  :@ 真弹窗,不再 128+11
+DISPLAY=:99 ./dgh -e 'window("add","一行文字"); window("clear")'  :@ add 重绘 / clear 在 3 秒内返回,不永久挂住
+env -u DISPLAY ./dgh -e 'window("make","t","blue")'  :@ 明确报错 1: 真窗口需要 DISPLAY（X11）,提示 DGH_WINDOW_TEXT=1
+DGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ 无头文本模式,供无头 CI 回归
+DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","真窗口","blue")'  :@ 仅动态构建/locale 兼容环境可用;静态版实测仍 139
+补录: DGH_NW_FONTSET=1 静态版实测 139,默认禁用才安全 / XEvent 192B pad[24] / XNextEvent / Xutf8DrawString 8 参 / XCreateFontSet / _XlcCurrentLC +0x5f / dlmopen LM_ID_NEWLM
+补录: nw_utf8_ascii \uXXXX 转写 / g_ready / XSync / pthread_timedjoin_np 3s / pthread_cancel / XCloseDisplay / DGH_NW_FONTSET
+补录: 仅在 Linux（usbfs）上可用 / dgh_win / DGH_USB_ROOT / compat/ / ENOSYS / src/mke2fs.inc / \\n -> 5c0a0a</pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to EOL) | # hash comment (to EOL) | #icud path  includes a script into the current context (quoted or $var allowed)
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= is not a joiner, x=1 becomes assignment)
 strings 4 forms: "..." '...' """...""" '''...'''
-symbols: ( ) { } , ; . : = == != &lt; > &lt;= >= + - * / % &amp;&amp; || ! |
 [2] Strings / Escapes / Colors / NULL
 print("double ' single")   print('single " double')
 [3] Variables / Interpolation / Expressions / Value System
-declare (= spaces optional): x = 1 | x=1 | let x = 1 | x = expr
 [4] Complete EBNF (v1, all statement forms)
 program := stmt* EOF
 stmt := let_stmt | fn_stmt | for_stmt | if_stmt | import_stmt | from_stmt | icud_stmt | return_stmt | assign_stmt | call_stmt | bare_cmd | expr_stmt
@@ -332,10 +319,10 @@ primary := integer | num | self_pid | varref | string | "true" | "false" | ident
 expr := or_expr     or_expr := pipe_expr { "||" pipe_expr }
 pipe_expr := and_expr { "|" and_expr }        (* shell pipe, left-assoc *)
 and_expr := cmp_expr { "&amp;&amp;" cmp_expr }
-cmp_expr := add_expr { ("=="|"!="|"&lt;"|">"|"&lt;="|">=") add_expr }add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }
+cmp_expr := add_expr { ("=="|"!="|"&lt;"|">"|"&lt;="|">=") add_expr }
+add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }
 unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
-v4 ext: T_CLASS token; class_stmt := "class" ident ( ":" indented block | "{" block "}" ); V_INST value; A_FN.is_class; A_ASSIGN with . name writes instance Env
-lexis: string := single/double or triple quoted; escape := "\"(n t r a b f v e E $ \ " ' | x hex{1,2} | oct{1,3} | color)
+v4 ext: T_CLASS token; class_stmt := "class" ident ( ":" indented block | "{" block "}" ); V_INST value; A_FN.is_class; A_ASSIGN with . name writes instance Envlexis: string := single/double or triple quoted; escape := "\"(n t r a b f v e E $ \ " ' | x hex{1,2} | oct{1,3} | color)
   color := (c|C|color|colour)"["color_spec"]" | (c|C|color|colour)"["sgr_params"m"["]"]" | c | C
   varref := "$" ident | "$" "{" ident "}"   self_pid := "$$"   glob_word := "/"... | "*"...
 [5] if / for / fn / def / return / exit — every variant
@@ -374,16 +361,12 @@ examples:
   mtk("set-da", "/path/to/DA.bin")             :@ inject vendor DA then really upload
   mtk("brom")                                  :@ EP0 control write handshake + read HW code
   reboot reboot-bootloader reboot-recovery continue
-  reboot/erase/read/write send frame and read ACK
-  dns_info (returns a JSON object) dns_query probe
 [9] Other builtins / CLI / Modes / Env / Diagnostics
 [10] v3 new: TLS certs / download / duo_download / server log &amp; Range
 download / duo_download (src/download.inc):
   download("http://127.0.0.1:8080/big.bin")              :@ saved as big.bin, returns byte count
   download("http://host/a.bin", "/tmp/save.bin")          :@ second arg is directly the save path
-  download("http://host/a.bin", "out=/tmp/s.bin,timeout=8000")
   duo_download("http://host/big.bin", "out=/tmp/b.bin,threads=4")
-class (Python-style, new T_CLASS token and V_INST value type):
 class P:                          :@ form 1: colon + indented block
     def __init__(self, v) { self.n = v }
     def inc(self) { self.n = self.n + 1; return self.n }
@@ -393,12 +376,12 @@ print(p.n, p.inc(), p.add(5))     :@ 10 11 16
 print(p)                          :@ &lt;P object>
 class Q { def __init__(self) { self.n = 0 } }   :@ form 2: brace block
 let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=
-standard input as script (filename -):
 dgh - &lt;&lt;'EOF'
 def f(x){ return x*3 }
 print(f(4))                      :@ 12
 EOF
-image preview img_preview(path[, mode[, width, height]]):img_preview("a.png")                       :@ default text, ASCII grayscale thumbnail
+image preview img_preview(path[, mode[, width, height]]):
+img_preview("a.png")                       :@ default text, ASCII grayscale thumbnail
 img_preview("a.png", "ansi", 64, 24)       :@ no graphics but true-color ANSI half blocks
 img_preview("a.png", "text", "size=2x2")   :@ size=widthxheight
 img_preview("a.png", "gui")                :@ generates a.png.preview.html and returns its path
@@ -406,8 +389,7 @@ grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
 grep("^a", "abc\ndef", "-n", "-v")             :@ [2:def]
 grep("^foo", "/tmp/log.txt", "-c")             :@ count only
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ line list as source
-run_command("echo /tmp/*.txt")                :@ expanded into multiple argv entries
-run_command("echo /tmp/**/*.txt")             :@ ** recursion (may match 0 levels)
+run_command("echo /tmp/*.txt")                :@ expanded into multiple argv entriesrun_command("echo /tmp/**/*.txt")             :@ ** recursion (may match 0 levels)
 run_command("echo one &amp;&amp; echo two")           :@ next segment only if rc=0, outputs merged
 run_command("echo bg > /tmp/bg.out &amp;")        :@ trailing &amp; is background, non-blocking, stdout to /dev/null
 full http_server
@@ -445,7 +427,6 @@ download("http://host/f.bin", "out=bad.bin,--sha=0000...")           :@ mismatch
 mke2fs("ext4", "/tmp/a.img")        :@ ext4 with extents
 mke2fs("ext3", "/tmp/b.img")        :@ real JBD2 journal: inode 8, 1024 blocks, full indirect mapping
 mke2fs("ext2", "/tmp/c.img")        :@ clean feature set, no has_journal / extent
-diff(fileA, fileB [, "-q"][, "-i"]) unified line diff (LCS, pure C):
 print(diff("a.txt", "b.txt"))                    :@ --- a.txt / +++ b.txt / @@ -line,count +line,count @@ / -old / +new, context=2
 print(len(diff("a.txt", "a.txt")))               :@ identical files -> empty string
 print(diff("a.txt", "b.txt", "-q"))              :@ brief: just "different"
@@ -456,7 +437,8 @@ video_preview("a.gif", "ansi", 20, 8)            :@ true-color ANSI half blocks 
 video_preview("a.gif", "gui")                    :@ generates an HTML page with embedded video
 video_preview("a.avi", "text")                   :@ "format: AVI (MJPG)" + ASCII thumbnail of MJPEG first frame
 video_preview("a.mp4", "text")                   :@ MP4/MOV/MKV containers give metadata, gui embeds &lt;video>
-video_preview("/tmp/no_such_video", "gui")       :@ missing file -> runtime error 1window("make", "title", "blue"); window("add", "a line", "green")   :@ desktop form
+video_preview("/tmp/no_such_video", "gui")       :@ missing file -> runtime error 1
+window("make", "title", "blue"); window("add", "a line", "green")   :@ desktop form
 window("make", "media", "phone title", "blue")  :@ phone form: also generates an HTML media window page
 window("show")                                   :@ redraw; window("html") returns the HTML path; window("clear") clears; DGH_WINDOW_HTML=win.html
   as dgh source
@@ -465,8 +447,7 @@ print("user=$(echo box)")    :@ user=box
 [16] v9 new: speech synthesis / offline resize / -b bytecode / .dghh / Windows build / semantics
 say("CJK text") [DGH_SAY_OUT=a.wav]        :@ each code point -> f0 115~302 Hz + formants, additive synthesis into S16_LE 16kHz mono PCM, one syllable per char
 mke2fs("ext3", "img"); truncate -s 16M img
-resize2fs("img", "check")          :@ check only, no change
-resize2fs("img")                   :@ grow to the target's current size, returns new block count
+resize2fs("img", "check")          :@ check only, no changeresize2fs("img")                   :@ grow to the target's current size, returns new block count
 dgh -b main.dgh                   :@ -> main.dghc
 dgh -b main.dgh out.bin          :@ custom name still detected by magic
 dgh main.dghc                    :@ executes by magic, semantics identical to running .dgh, getin() args work
@@ -485,12 +466,7 @@ make -f Makefile.win                :@ -> dgh.exe (PE32+ x86-64)
 make -f Makefile.win ARCH=32        :@ -> dgh32.exe (PE32 i686)
 install.bat                         :@ installs to %WINDIR%\System32\dgh.exe by default, dgh usable from any dir
   32-bit build into SysWOW64
-  compat/ thin shim: no syscall -> ENOSYS
-  "unsupported on this platform")
-  exit(127) really exits 127
-  writes all six bytes intact
 [18] v11 new: Windows build fastboot()/mtk() is now a real WinUSB implementation
-never pretend success:
 print("usb:", usb_devices())                 :@ usb: []
 print("fb:", fastboot("devices"))            :@ fb: []
 print("mtk:", mtk("devices"))                :@ mtk: []
@@ -521,7 +497,8 @@ print("A") &amp;&amp; print("B")                       :@ A B (both segments run
 run_command("true") &amp;&amp; print("B")               :@ B
 echo A &amp;&amp; print("B")                           :@ A B (right builtin no longer goes to external shell)
 echo A &amp;&amp; print("B") || print("C")              :@ A B (&amp;&amp; tighter than ||, left-assoc)
-echo A &amp;&amp; print(len(split("a,b", ",")))         :@ A 2 (right builtin with args and nested calls)run_command("echo \"a&amp;&amp;b\"") ; print("done")     :@ a&amp;&amp;b done (&amp;&amp; inside quotes not split)
+echo A &amp;&amp; print(len(split("a,b", ",")))         :@ A 2 (right builtin with args and nested calls)
+run_command("echo \"a&amp;&amp;b\"") ; print("done")     :@ a&amp;&amp;b done (&amp;&amp; inside quotes not split)
 echo bg &amp;                                      :@ single background &amp; not mistaken for &amp;&amp;
 open(p,"w").write($%)        :@ bare expansion; "$%" in a string also expands, byte-faithful, no second
   ./dgh -e 'print(len("$%"), " [", "$%", "] ", len($%))'   :@ 2  [ $% ]  2
@@ -532,8 +509,7 @@ print(js_run("const f=async()=>await Promise.resolve(42); await f()"))  :@ 42
 print(js_run("class P{#n=7; get v(){return this.#n*2}} new P().v"))  :@ 14
 hosts_get()                              :@ full text of /etc/hosts
 hosts_set("10.0.0.1 a.test\n")            :@ 17 (atomic write, returns bytes)
-hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks permission/content only, no write)
-  print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown Status | 0 | 
+hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks permission/content only, no write)print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown Status | 0 | 
 ./dgh examples/up_srv.dgh --port=8080 --count=2 --sava=/tmp/uploads
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
 notes: USBDEVFS_CONTROL / stbi_load_from_memory / .heic / src/rar_sdk.cpp / RAR1.5/2/3/5 / fsck.ext4 -fn
@@ -552,7 +528,6 @@ notes: GetModuleFileNameA / field=payload / tls_version / win_console / wine_cas
 notes: tls_cert_parse / DGH_YIN_OUT / DGH_HTTP_DETAIL_QUIET / LogonUserA / ImpersonateLoggedOnUser / CreateProcessA / open(a).read() | open(b).write() / net_listen / DGH_PATH / status() / examples/hello.dgh / 91 status codes
 notes: dg_tls_* / supported_versions / tls12.inc / .dghbak / plain text, not dgh source / Linux (usbfs) only / 14 assertions / 0 external commands
 [21] v14 new: yes module / real archive compression / soda-hkp-thnn / --proxy / real windows / installer
-yes module (modules/yes.dgh, dgh version of Unix yes | cmd):
 let l = yes.y() &amp;&amp; open(l,"l.txt",'rw').write("")
 print(confirm("overwrite?"))                  :@ 1
     Lzma2Enc.c / Lzma2Dec.c real LZMA2 (level 5 / 1MB dictionary)
@@ -566,7 +541,15 @@ notes: deflate_encode / RAR4 MARK/MAIN/FILE/ENDARC / gz=2071 xz=204 bz2=694 Z=56
 notes: T_SODA/T_HKP/T_THNN keywords / pthread_join / --proxy= / CONNECT / socks5:// sok:// sok5:// socks:// / RFC1928
 notes: dgh-install.exe / dgh-install_32.exe / RT_RCDATA / C:\Windows\System32 / CREATE_NEW_CONSOLE / DGH_WIN_CMD_TIMEOUT_MS / WOW64
 notes: XCreateSimpleWindow / XMapWindow / Xutf8DrawString / WindowManager / TYPE_APPLICATION_OVERLAY / CreateWindowEx / WM_PAINT / SYSTEM_ALERT_WINDOW / DGH_WINDOW_TEXT
-notes: NtQueryInformationProcess / .bat .cmd -> cmd.exe /c / .msi -> msiexec.exe /i / SearchPathA</pre></div>
+notes: NtQueryInformationProcess / .bat .cmd -> cmd.exe /c / .msi -> msiexec.exe /i / SearchPathA
+[22] v15 fix: X11 real window no longer segfaults / clear no longer hangs
+Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, no 128+11
+DISPLAY=:99 ./dgh -e 'window("add","one line"); window("clear")'  :@ add repaints / clear returns within 3 s, no permanent hang
+env -u DISPLAY ./dgh -e 'window("make","t","blue")'  :@ explicit error 1: real window needs DISPLAY (X11), hints DGH_WINDOW_TEXT=1
+DGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ headless text mode for CI regression
+DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ only for dynamic builds / compatible locale; static build still 139
+notes: DGH_NW_FONTSET=1 static build measured 139, default-off is the safe path / XEvent 192B pad[24] / XNextEvent / Xutf8DrawString 8 args / XCreateFontSet / _XlcCurrentLC +0x5f / dlmopen LM_ID_NEWLM
+notes: nw_utf8_ascii \uXXXX / g_ready / XSync / pthread_timedjoin_np 3s / pthread_cancel / XCloseDisplay / DGH_NW_FONTSET
+notes: modules/yes.dgh / \\n -> 5c0a0a / compat/ / ENOSYS / src/mke2fs.inc</pre></div>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
-fn_stmt := "fn" ident "(" [ ident { "," ident } ] ")" ( "{" block "}" | block )
