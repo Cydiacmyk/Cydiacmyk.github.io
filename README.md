@@ -22,11 +22,11 @@ footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
 </head><body>
 <input type=checkbox id=lang>
 <label id="switch" class=t for=lang title="Switch language" data-z="EN" data-e="ZH"></label>
-<header><b class=t data-z="dgh官方网站" data-e="dgh Official Site"></b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU v20.0</small></header>
+<header><b class=t data-z="dgh官方网站" data-e="dgh Official Site"></b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU v100.0</small></header>
 <main><div class=hero><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0SrwHQPmjTs/task-03ce43d495795e81745ca659d8a22fb1/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798354800%3B2662354800&q-key-time=1798354800%3B2662354800&q-header-list=host&q-url-param-list=&q-signature=dc325b928cf99c64aead4a7a75cb5053bb2a1292" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-d4d5447fd62f833626d85cb15fcbc516/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798603200%3B2662603200&q-key-time=1798603200%3B2662603200&q-header-list=host&q-url-param-list=&q-signature=8d6538371b91d47e334982b70a1d3816fec265bc" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <div class="code zh" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -41,11 +41,11 @@ let_stmt := "let" ident "=" expr          assign_stmt := ident "=" expr
 fn_stmt := "fn" ident "(" [ ident { "," ident } ] ")" ( "{" block "}" | block )
 return_stmt := "return" [ expr ]
 for_stmt := "for" ident "in" &lt;命令字节串> [ ";" ] "do" block "done"
-if_stmt := "if" [ "(" ] expr [ ")" ] [ ";" ] [ "then" ] block [ "else" block ] [ "fi" ]
-import_stmt := ("full" | "iull" | "import") ident
+if_stmt := "if" [ "(" ] expr [ ")" ] [ ";" ] [ "then" ] block [ "else" block ] [ "fi" ]import_stmt := ("full" | "iull" | "import") ident
 from_stmt := "from" ident "import" ident { "," ident }
 icud_stmt := "#icud" &lt;路径>
-bare_cmd := ident WS+ &lt;到 ";" 或 NEWLINE 的原文>   (* 自动包成 run_command("原文") *)expr_stmt := expr                               call_expr := postfix
+bare_cmd := ident WS+ &lt;到 ";" 或 NEWLINE 的原文>   (* 自动包成 run_command("原文") *)
+expr_stmt := expr                               call_expr := postfix
 postfix := primary { "." ident | "(" [ arglist ] ")" }     arglist := expr { "," expr }
 primary := integer | num | self_pid | varref | string | "true" | "false" | ident | "(" expr ")" | "-" unary | "!" unary
 expr := or_expr     or_expr := pipe_expr { "||" pipe_expr }
@@ -56,26 +56,15 @@ add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%")
 unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
 v4 扩展: T_CLASS token;class_stmt := "class" ident ( ":" 缩进块 | "{" block "}" );V_INST 值;A_FN.is_class;A_ASSIGN 含 . 的名字写实例 Env
 【5】if / for / fn / def / return / exit 全部变体
-if (1 == 1); then print("yes") else print("no") fi   :@ 完整
 if $x > 0; then print("positive") fi                  :@ 括号+分号+then
 if $x then print("truthy") fi                        :@ 括号/分号/then
-if (a >= b); then print("a") else print("b")          :@ fi 可省
 if getin("--trust,说明"); then print("TRUST") fi       :@ 条件里直接调函数
-fn add(a,b) { return a+b }        :@ 花括号块;fn
-def f(a): return $a * 2            :@ 同一行单语句体;def 与
 def add(a,b):                      :@ 冒号 + 缩进块
-def g(x) { return $x + 1 }         :@ 老写法兼容;--n 与
-return          |  return 127      :@ 无值 / 顶层整数码=进程
 【6】模块 / 包 / #icud / 命令 / 管道 变体
-full os                       :@ 绑定命名空间 os;os
-import http_server            :@ 第三种写法;http_se
 from os import system, get_env :@ 只摘符号进当前作用域
 print("40+2") | eval(pipe)                     :@ 无参=左侧文本本身是命令串
 【7】fastboot() / mtk()：真 USB 协议层（独立内建，不走命令回退）
-  fastboot("devices")                          :@ usbfs 真枚举
-  fastboot("encode", "getvar:version")         :@ 离线给出将发到 bulk
   fastboot("flash", "boot", "/tmp/boot.img")   :@ download: +
-  mtk("frame", 216, 0, "AB")                   :@ 16 字节大端 BROM
   mtk("set-da", "/path/to/DA.bin")             :@ 注入厂商 DA 后真上传
   mtk("brom")                                  :@ EP0 控制写握手 + 读
 【9】其余内建 / 启动参数 / 环境 / 诊断
@@ -83,126 +72,87 @@ print("40+2") | eval(pipe)                     :@ 无参=左侧文本本身是�
   download("http://127.0.0.1:8080/big.bin")              :@ 存成 big.bin
   download("http://host/a.bin", "/tmp/save.bin")          :@ 第二参数直接是保存路径
 【11】v4 新语法演示与举例（完整 TLS 1.2 / class / 标准输入 / 图片预览 / grep / 命令扩展）
-class P:                          :@ 写法一：冒号 + 缩进块
-print(p.n, p.inc(), p.add(5))     :@ 10 11 16
-print(p)                          :@ &lt;P object>
 class Q { def __init__(self) { self.n = 0 } }   :@ 写法二：花括号块
 let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=
-print(f(4))                      :@ 12
-img_preview("a.png")                       :@ 默认 text,ASCII
 img_preview("a.png", "ansi", 64, 24)       :@ 无图形但带真彩 ANSI
-img_preview("a.png", "text", "size=2x2")   :@ size=宽x高 指定尺寸
-img_preview("a.png", "gui")                :@ 生成 a.png
 grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
-grep("^a", "abc\ndef", "-n", "-v")             :@ [2:def]
 grep("^foo", "/tmp/log.txt", "-c")             :@ 只给计数
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ 行列表作源
-run_command("echo /tmp/*.txt")                :@ argv 层展开成多个参数
-run_command("echo /tmp/**/*.txt")             :@ ** 递归(可匹配 0
-run_command("echo one &amp;&amp; echo two")           :@ 前段 rc=0 才继续
-run_command("echo bg > /tmp/bg.out &amp;")        :@ 末尾 &amp; 后台,不阻塞
 【12】v5 修复：peek 与握手不卡死
-print(peek(f, 3), f.read())              :@ ABC  ABCDEFG（
 print(peek(c, 8, 3000))                  :@ GET /x H，缓冲不动
 print(net_recv(c, 16384))                :@ 仍是完整请求
 print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀
 【13】v6 新特性：官方 7-Zip SDK / UnRAR 公开源码 / setuid / url_decode / stb_image
-7zfile("c", "a.7z", "src.dat")          :@ 生成标准 7z,系统 7z
 7zfile("x", "a.7z", "outdir")           :@ 解到目录并逐字节还原
-7zfile("t", "a.7z")                     :@ 列出条目名
 rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ 真 RAR5 固实归档
 rarfile("t", "tests/data/rar3-solid.rar")                           :@ 列出真 RAR 条目
 setuid(0, 0)            :@ 非 root 报
-setuid("root")          :@ 支持整数与 "root"
 unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ 用户命名空间内真调
 print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ 全防v20.0.zip
 print(1e3 + 1) -> 1001                  :@ 科学计数不受标识符合成影响
   musl 交叉: make CC=aarch64-linux-musl-gcc  :@ 真静态 ELF
 【14】v7 新特性：zstfile 接真 zstd / mke2fs 纯 C ext4 / download --sha 校验
-zstfile("c", "a.zst", "in.dat")     :@ 真 FSE/Huffman
-zstfile("x", "a.zst", "out.dat")    :@ 流式解压,兼容
-zstfile("t", "a.zst")               :@ 列表
-mke2fs("ext4", "/tmp/img")          :@ 写超级块/块组描述符/位图
-mke2fs()                            :@ 无参报用法错 2
 download("http://host/f.bin", "out=bad.bin,--sha=0000...")           :@ 不符报「期望
-mke2fs("ext4", "/tmp/a.img")        :@ ext4 带mke2fs("ext3", "/tmp/b.img")        :@ 真 JBD2
-mke2fs("ext2", "/tmp/c.img")        :@ 干净特性集,不混入
-print(diff("a.txt", "b.txt"))                    :@ --- a.txt
-print(len(diff("a.txt", "a.txt")))               :@ 相同返回空串
-print(diff("a.txt", "b.txt", "-q"))              :@ 只给「不同」
-diff("x")                                       :@ 少参数报用法错 2
-video_preview("a.gif", "text")                   :@ ASCII 首帧 +
-video_preview("a.gif", "ansi", 20, 8)            :@ 真彩 ANSI 半块 +
-video_preview("a.gif", "gui")                    :@ 生成内嵌视频的 HTML
-video_preview("a.avi", "text")                   :@ 「格式: AVI
-video_preview("a.mp4", "text")                   :@ MP4/MOV/MKV
+mke2fs("ext3", "/tmp/b.img")        :@ 真 JBD2
 video_preview("/tmp/no_such_video", "gui")       :@ 不存在报运行时错 1
 window("make", "开挂要坐牢", "blue"); window("add", "上一句是开挂要坐牢", "green")   :@ 电脑版
 window("make", "media", "手机窗口", "blue")     :@ 手机版:同时生成 HTML
-window("show")                                   :@ 重绘;window("ht
 print("$(echo 40+2)")        :@ 40+2
-print("user=$(echo box)")    :@ user=box
 【16】v9 新特性：语音合成 / 离线扩容 / -b 字节码 / .dghh / Windows 版 / 语义修订
 say("开挂要坐牢") [DGH_SAY_OUT=a.wav 落 WAV]                  :@ 每码点算基频
-resize2fs("img", "check")          :@ 只检查不改
-resize2fs("img")                   :@ 扩到目标当前大小
-dgh -b main.dgh                   :@ → main.dghc
-dgh -b main.dgh out.bin          :@ 自定义名也按魔数识别
-dgh main.dghc                    :@ 按魔数直接执行,语义与直跑
-dgh --n main.dghc                :@ 「dghc 字节码校验
 【17】v10 新特性：版本号 v20.0 / getcwd-setcwd / Windows 版整套源码移植
-./dgh --version                      :@ dgh-GNU v20.0
+./dgh --version                      :@ dgh-GNU v100
 ./dgh -v                            :@ 同上
 ./dgh                               :@ 直接运行 REPL
 ./dgh --login                       :@ 登录 banner 也是
-print(getcwd())                     :@ 当前目录绝对路径
-let a=getcwd(); let b=cwd(); print($a == $b)   :@ 1
-setcwd("/tmp"); print(getcwd())     :@ /tmp
-cd("/tmp"); print(getcwd())         :@ /tmp
 setcwd("/no/such/dgh-cwd-dir")     :@ 不存在的目录报运行时错 1
-make -f Makefile.win                :@ → dgh.exe
 make -f Makefile.win ARCH=32        :@ → dgh32.exe
-install.bat                         :@ 默认装到 %WINDIR%
 【18】v11 新特性：Windows 版 fastboot()/mtk() 改成真 WinUSB 实现
 print("usb:", usb_devices())                 :@ usb: []
-print("fb:", fastboot("devices"))            :@ fb: []
-print("mtk:", mtk("devices"))                :@ mtk: []
 print(fastboot("encode","getvar:version"))  :@ encode:
-print(mtk("frame",216,0,"AB"))              :@ frame:
 print(mtk("set-handshake","a0","5f"))       :@ handshake: 0
 【19】v12 新特性：pkill() / irm() 上传 / Windows 进程与控制台 / wine 全语法复验
-pkill("dgh_zzz_no_such_proc", "SIGKILL")  :@ 0 命中返回 0
 pkill("marker", 0, "-f")                  :@ sig=0 只探测不发送
 pkill("pk_target.dgh", 9, "--force")      :@ -f / --force
 irm("https://example.com/upload", "/path/f.zip")               :@ 位置参数
-【20】v13 新特性：TLS 1.3 优先 / js_run / hosts / $% / killall / up_srv / 91 状态码
-print(killall("dgh_zzz_no_such_proc_name", "SIGKILL"))   :@ 0
+【20】v13 新特性：TLS 1.3 优先 / js_run / hosts / $% / killall / up_srv / 91 状态码print(killall("dgh_zzz_no_such_proc_name", "SIGKILL"))   :@ 0
 print(killall("dghka_target", 0))                        :@ 1（真探测命中且进程存活）
 killall("x") / killall("x", 9, "-f") / killall(1, 9) / killall("x", "NOSUCHSIG")  :@ 用法错 2
 print(enxxd("6464"))                  :@ dd
 print(hex_encode(enxxd("410042ff")))  :@ 410042FF
-enxxd("zz")                           :@ 非法字符用法错 2
-print("A") &amp;&amp; print("B")                       :@ A B 两段都跑
-run_command("true") &amp;&amp; print("B")               :@ B
-echo A &amp;&amp; print("B")                           :@ A B（右侧内建不再进外部
-echo A &amp;&amp; print("B") || print("C")              :@ A B（&amp;&amp; 紧于
 echo A &amp;&amp; print(len(split("a,b", ",")))         :@ A 2（右侧内建可带参数与
-echo bg &amp;                                      :@ 单个后台符不被误判成 &amp;&amp;
-open($%,"r").read()         :@ v18 起 $%
-print(js_run("1+2*3"))                                   :@ 7
 print(js_run("({a:1,b:[2,3]})", "--json"))                :@ {"a":1,"b":[2
-print(js_run("await Promise.resolve(42)"))                :@ 42
 print(js_run("const f=async()=>await Promise.resolve(42); await f()"))  :@ 42
 print(js_run("class P{#n=7; get v(){return this.#n*2}} new P().v"))  :@ 14
 hosts_get()                              :@ 返回 /etc/hosts
-hosts_set("10.0.0.1 a.test\n")            :@ 17（原子写回
 hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17（只校验权限与内容
   print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
+补录: .grep( / getcwd() / dgh -b main.dgh / nano.inc / 724 / T_COMMA / dgh_syntax_error / _NET_WM_ICON
+补录: g_dgh_icon_argb / icon_data.inc / hicolor/256x256/apps/dgh.png / gtk-update-icon-cache / Icon=dgh / 1 ICON
+补录: dgh_logo.ico / dgh_logo.bmp / MAKEINTRESOURCEA(1) / MAKEINTRESOURCEW(1) / WM_SETICON / CARDINAL
+补录: x_ChangeProperty / DbgRmOpt / CONIN$ / /dev/tty / unlink / getcpu( / v18 起 / 保存修改 / 内建终端编辑器
+补录: debugfs.inc / 1188 / show_super_stats / supported_features / setb / clearb / seti / clri / freeb / freei / weather( / fastboot("devices") / logo( / zstfile("c", "a.zst" / tests/run.sh / dg_builtin_scan() / class P:
+补录: kill_file / dirsearch / O_RDONLY / O_RDWR / fsync / s_first_data_block / s_blocks_per_group
+补录: s_inodes_per_group / s_inode_size / s_log_block_size / me16 / me32 / me_bit_set / me_dirent / me_dir_tail
+补录: rz_le16 / rz_le32 / rz_read / 0xEF53 / Block count / Filesystem magic number / fsck.ext2 / Pass 5
+补录: dgh_usage_error / wine_syntax.sh / >&amp;* / &amp;>file / encode.dgh / 无法识别的字符 / 非 ASCII
+补录: features100.inc / logo.inc / logo_data.inc / openapp.inc / dgh_logo.rc / assets/dgh.xml / dgh_logo.png
+补录: DGHLOGO / g_dgh_logo_png / ShellExecuteA / ANDROID_ROOT / build.prop / /system/bin/am / /system/bin/monkey
+补录: LAUNCHER / dg_builtin_scan / dg_is_builtin_name / DG_BIF_C / A_EXPRSTMT / cmd_find_amp / bg=1 / dgh.script
+补录: HKEY_CLASSES_ROOT / IShellLinkW / DefaultIcon / 反编译为 / 现在安装 / 474 / 165 / obf.dgh / enc_check_080 / enc_help
+补录: enc_report / b64dec / update-mime-database / DGH_MODULE_ROOT_DEFAULT
+补录: findall(f, / apply_from_back / write_one / --at=N / slice(sha256 / ftruncate / PATCH_VERSION / full patch
+补录: splice / zipfile("c" / 倒序
+补录: sroot.inc / hits.inc / V_HITS / SYS_chroot / SYS_chdir / realpath / GetFullPathNameA / dg_sroot_remap_cmd
+补录: dg_sroot_root / dg_sroot_cwd / g_sroot_root / userns / lpCurrentDirectory / hits_method / hits_from_fd
+补录: HitList / pooled_alloc / g_open_fds / win_compat_post.h / strip_invalid / tcache / SIGABRT / 134 / tmp_err
+补录: OPEN_EXISTING / CREATE_ALWAYS / 2>&amp;1
 补录: import base64,os / sys_b85enc / sys_b85dec / base85.dgh / RFC 1924 / decode_strict / encode_file
 补录: decode_to_file / data_url / mime_encode / ALPHABET / 21759 / b85-Python-alphabet-full / WINDRES32
 补录: win_cxx_compat.h / swprintf_s / _vsnwprintf / _UCRT / fpermissive / comutil.h / UNP_VER=20 / method=0x33
-补录: ZIP64 / EOCD / dnsdgh.dgh补录: mtk_frame / fastboot 6353 / mtk 3725 / irm_srv / wine_cases / g1_syntax / g10_more / multipart
+补录: ZIP64 / EOCD / dnsdgh.dgh
+补录: mtk_frame / fastboot 6353 / mtk 3725 / irm_srv / wine_cases / g1_syntax / g10_more / multipart
 补录: CreateToolhelp32Snapshot / OpenProcess / TerminateProcess / SetConsoleOutputCP / CP_UTF8
 补录: AdjustTokenPrivileges / SetVolumeMountPointA / CreateSymbolicLinkA / FSCTL_GET_REPARSE_POINT
 补录: NtQueryInformationProcess / taskkill.exe / field=payload / tls_version / win_cred.c / dg_tls_*
@@ -213,8 +163,7 @@ from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_V
 补录: boxes_gen.c 宿主工具 HOSTCC 编,主 Makefile 阶段固化源码清单+flags+头文件路径+可选执行器字节成 src / boxes_embed_data.c
 补录: $(BOXES_DATA) 规则 . / boxes_gen 3rd src / boxes_embed_data.c;boxes_embed.c 用 #include "boxes_embed_data.c" 同生共死
 补录: dg_boxes_embed_get / embed_blob / embed_unpack / embed_build;boxes_embed.o 链进 dgh;运行期五级找执行器
-补录: 第 3 级二进制内嵌执行器 blob 解包即用（连 C 编译器都不需要）,第 5 级内嵌配方由 boxes_embed.o 用本机 cc 逐条编译
-补录: DGH_BOXES_CC 指定编译器;DGH_BOXES_EMBED_BOX64 / DGH_BOXES_EMBED_BOX86 构建期内嵌已编译执行器字节 / 全程零 cmake、不联网、不假设装 box64
+补录: 第 3 级二进制内嵌执行器 blob 解包即用（连 C 编译器都不需要）,第 5 级内嵌配方由 boxes_embed.o 用本机 cc 逐条编译补录: DGH_BOXES_CC 指定编译器;DGH_BOXES_EMBED_BOX64 / DGH_BOXES_EMBED_BOX86 构建期内嵌已编译执行器字节 / 全程零 cmake、不联网、不假设装 box64
 补录: box86;全没着落给明确诊断（源码位置 / 编译器 / DGH_BOXES_RUNNER）,绝不假装成功 / 内嵌配方只收可移植核心;dynarec
 补录: &lt;arch> 由上游 CMake 按 host 架构择一编译,裸 cc 编不了,留给内嵌 blob / 系统执行器 / run.sh 核验 src / box64context.c
 补录: dg_boxes_manifest_box86 / strings . / grep -qF '"cmake"' 必须失败 / 「全程不需要 cmake」
@@ -238,65 +187,78 @@ DISPLAY=:99 ./dgh -e 'window("add","一行文字"); window("clear")'  :@ add 重
 DGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ 无头文本模式,供无头 CI
 DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","真窗口","blue")'  :@ 仅动态构建/locale
 【23】v16 新特性：boxes / fkill / getcpu / weather / make / --yong / --sava / wipefs / .grep
-boxes("rm","x")                      :@ 模拟器白名单外用法错 2
 boxes("box64","./no_such_elf")       :@ 目标不存在明确报错 1
 fkill("进程里含有的字符", 9, "-FF")   :@ -F 忽略进程组,-FF
-print(fkill())                        :@ 无参只打印用法（含
-fkill("x",9,"-Z")                     :@ 未知选项用法错 2
-getcpu()                              :@ 打印 CPU
-weather()                             :@ IP 定位 → 地理编码
-make() / make("clean")                :@ 读当前目录 Makefil
-print(time("--yong"))                 :@ 0 秒起表（CLOCK_M
 time("--yong-shop")                   :@ 未起表报错 1
-wipefs("/dev/vdc")                    :@ 擦除该目标上全部已知签名
-wipefs("ext4")                        :@ 探究所有块设备
 wipefs("/dev/vdc", "--no-act")        :@ 只报告命中、不写盘
-wipeallfs()                           :@ 只提示,不动任何设备
 wipeallfs("--no-preserve-wipefs")     :@ 探究所有块设备并擦除全部签
-open("t.txt",'rw').write("Hello") &amp;&amp; open("t.txt",'r').grep("H")   :@ [Hello]
 【24】v17 新特性：boxes 构建期内嵌（零 cmake）/ make() 升级 mini-make
   Windows 同款: dgh_win/Makefile.win 加 .DEFAULT_GOAL := all、HOSTCC、BOXES_DATA 规则（../tools/boxes_gen.c、PATH=/usr/bin:/bin 临时切回宿主工具链避免 32 位交叉 ld 抢驱动）;两平台 boxes_embed.c 与 newapi.inc 逐字一致
-print(make())                         :@ 读当前目录 Makefil
-print(make("clean"))                  :@ 执行 clean 标识
   变量: NAME = v / NAME := v / NAME ?= v;$(NAME) 递归展开
 【25】v18 新特性：base64/base32 完整模块 / 多模块导入 / json 模块 / $% 改语义 / copy-cp-dd
-full base64; print(base64.self_test())          :@ 1;print(base6
-full base32; print(base32.encode("hi"))         :@ NBUQ====print(len("\x01")); print(byte("\x01",0))       :@ 1|1|;print("a
+print(len("\x01")); print(byte("\x01",0))       :@ 1|1|;print("a
 full base64,os; print(base64.encode("hi")); print(os.path_join("a","b"))       :@ aGk=|a/b|
-full base64; print(base64.encode("hi"))         :@ aGk=;from
 full os; print(os.base64_enc("hi"))             :@ aGk=;os
-full os; print(os.hex("dd"))                   :@ 6464;os
 full os; print(json_get(os.json("{\"k\":1}"), "k"))   :@ 1;os.json 模式
-full os; os.fkill()                            :@ 无参仍打印 C
 full os; print(os.os_self_test_newapi())       :@ 1
 $%                                            :@ 展开成当前主脚本文件自身的
 print("BARE=", $%, " STR=", "$%", " LIT=", '$%')  :@ 脚本文件里三者都是同一绝对
-open($%, "r").read()                          :@ 想拿脚本内容用这个
-copy("/tmp/test.txt", '/tmp/test-2.txt')       :@ 真字节复制,返回写出字节数
 cp.copy("/tmp/test.txt", "/tmp/test-2.txt")    :@ cp 模块入口同一后端
 dd.if("/dev/zero").of("/tmp/zero.txt").count(1).bs(2).written()   :@ 2;文件 2 字节
 补录: 3rd/ / /dev/block/ / /proc/partitions
 【26】v19 新特性：Windows 安装器默认 GUI（中文窗口 + 自绘进度条）/ -h 无头
-dgh-install.exe                              :@ 默认弹出安装窗口
 dgh-install.exe -h / --headless              :@ 只有显式给才走纯命令行
 补录: -mwindows / -luser32 / -lgdi32 / CreateWindowExW / GetTextFaceW / cands[]
 补录: RegisterClassW / GetCommandLineA / WinMain / GetStdHandle / 65536
 补录: 64 KiB / RGB(0,120,215) / comctl32 / installer_gui_test.sh
 补录: xdotool / xwininfo / convert / #0078D7 / wine64 / PE32+ / PE32
-补录: dgh-GNU v20.0 安装程序 / 480x190 / do_install(Install *s)
+补录: dgh-GNU v100.0 安装程序 / 480x190 / do_install(Install *s)
 补录: 安装完成
 【27】v20 新特性：Base85（b85_encode/b85_decode）/ base85 模块 / Windows 交叉链可移植化
 print(b85_decode("W^Zp|VR8"))                       :@ foobar
 print(b85_decode("W&amp;"), ",", b85_decode("W^V"), ",", b85_decode("W^Zo"))   :@ f , fo , foo
-print(b85_decode("W&amp;:", 1))                         :@ strict=1
-full base85; print(base85.encode("hello"))          :@ Xk~0{Zv
-full base85; print(base85.pure_encode("hello"))     :@ Xk~0{Zv
-full base85; print(base85.decode("Xk~0{Zv"))        :@ hello
 full base85; print(base85.self_test_vectors())      :@ 1（24 组
 full base85; print(base85.self_test_alphabet(), base85.self_test_tools())   :@ 1 1
 full base85; print(base85.encode("hello world"), ",", base85.pure_encode("hello world"), ",", base85.decode("Xk~0{Zy&lt;MXa%^M"))   :@ Xk~0{Zy&lt;MXa%^
   WROOT 默认 /usr（Ubuntu/Debian mingw-w64 gcc-mingw-w64-*-posix 默认路径）,不再写死 /data/workspace/mw/... 沙盒专有绝对路径;WIN_BINUTILS 可指含 $(TRIP)-as/ld/windres 的目录（等价 -B）,BFLAGS := $(if $(WIN_BINUTILS),-B$(WIN_BINUTILS),)
-补录: json.set</pre></div>
+补录: json.set【28】v21 新特性：sroot 切根管理层 / open 句柄命中视图无限接龙 / b85 非法字符 UAF 修复
+sroot("--chroot","/root","/bin/echo","hi")        :@ 多 token
+run_command("id 2>/dev/null")                    :@ 输出仍含 uid=
+【29】v22 特性：patch 模块 v3.1 适配命中视图 / findall(fd,模式) 全局内建演示与举例
+print(len(findall("abcabcabc","bc")), at(findall("abcabcabc","bc"),2))   :@ 3 7（findall
+from patch import patch_file; print(patch_file("/tmp/x.txt","foo","LONGER-THAN-FOO",0,2,0))   :@ 2（新模块不等长替换两处
+examples/patch.dgh --file=... --from=foo --to=ZZ --backup --all       :@ 改前 zipfile("c
+examples/patch.dgh --file=... --from=KEEP --delete                    :@ xxKEEPxx →
+examples/patch.dgh --file=... --from=AB --to=ZZ --insert              :@ AB → ZZAB
+examples/patch.dgh --file=... --from=foo --cp=... --to=TO-WINS        :@ --to 优先于 --cp
+补录: v21 旧模块 patch_file 返回 0
+【29】v22 新特性：dgh-GNU v100.0 / 四个新内建 / 文件类型声明 / LOGO 内嵌 / 安装器交互改版
+./dgh （直接运行 banner 首行）                  :@ dgh-GNU v100
+full os; print(os.OS_NAME, os.OS_VERSION)       :@ dgh dgh-GNU
+getsin("请输入: ")                              :@ 终端打印提示
+  复用 bc.inc 的 bc_load（同一套魔数/校验/滚动异或）,再走自己的 AST → 源码 pretty printer;产物首行 :@ decode_dghc
+dg_var_is_command(值)                           :@ 变量名展开后判断值是不是「
+assets/dgh.desktop                              :@ Exec=dgh %f
+install.sh（+536）                              :@ 装进 $PREFIX
+【30】v23 新特性：debugfs 内建（纯 C ext2/3/4 调试器）/ 重定向 &amp; 修复 / 词法陌生字符回归
+debugfs("/tmp/a.img","bogus_cmd")                   :@ 命令级错误写进输出文本「未
+print(debugfs("$IMG","stat &lt;2>","testb 517","testi 2","imap &lt;2>","features","help"))   :@ Inode: 2
+print(debugfs("$IMG","write /tmp/src /hello.txt","mkdir /sub","ln /hello.txt /hard.txt"))   :@ 写后 cat
+print(debugfs("$IMG","ls -l /","bmap /hello.txt 0","blocks &lt;12>","ncheck 12 13","icheck 519"))   :@ bmap → 519
+print(debugfs("$IMG","sif /hello.txt mode 0600","ssv s_mnt_count 3","rm /hard.txt","ls -l /"))   :@ -rw-------
+【31】v24：无新增语法，仅一处回归断言口径统一
+  check_has "js_run 内建没有 node 字符串调用" src/dgh.c 'DG_BIF_C("js_run")'   :@ 由旧写法 if(!strc
+【32】v25 新特性：nano 内建全屏编辑器 / 应用与窗口图标 / debugfs rm 选项 / 逗号记号语义修复
+nano("/tmp/note.txt")                          :@ 打开（不存在则新建）全屏
+printf 'Hello\017\030' | ./dgh -e "nano(\"a.txt\")"   :@ rc=0 且文件内容
+printf 'ZZ\030N' | ./dgh -e "nano(\"c.txt\")"        :@ ^X N 不保存（仍
+printf 'QQ\030Y' | ./dgh -e "nano(\"d.txt\")"        :@ ^X Y 真保存为
+rm [-r|-i|-f|-rf|-ri|-rif] &lt;路径>...            :@ GNU 风格短选项聚簇
+print(make())                                    :@ mini-make 默认目标
+open("p",'rw').grep("l").read()                   :@ 命中视图接龙
+dgh -b main.dgh                                  :@ 产出 main.dghc
+nano("/tmp/note.txt")                            :@ ^O 写入 ^X 退出
+print(getcwd())                                  :@ 显名接口</pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= is not a joiner, x=1 becomes assignment)
@@ -323,161 +285,101 @@ expr := or_expr     or_expr := pipe_expr { "||" pipe_expr }
 pipe_expr := and_expr { "|" and_expr }        (* shell pipe, left-assoc *)
 and_expr := cmp_expr { "&amp;&amp;" cmp_expr }
 cmp_expr := add_expr { ("=="|"!="|"&lt;"|">"|"&lt;="|">=") add_expr }
-add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }
-unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
+add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
 v4 ext: T_CLASS token; class_stmt := "class" ident ( ":" indented block | "{" block "}" ); V_INST value; A_FN.is_class; A_ASSIGN with . name writes instance Env
 lexis: string := single/double or triple quoted; escape := "\"(n t r a b f v e E $ \ " ' | x hex{1,2} | oct{1,3} | color)
-  color := (c|C|color|colour)"["color_spec"]" | (c|C|color|colour)"["sgr_params"m"["]"]" | c | Cvarref := "$" ident | "$" "{" ident "}"   self_pid := "$$"   glob_word := "/"... | "*"...
+  color := (c|C|color|colour)"["color_spec"]" | (c|C|color|colour)"["sgr_params"m"["]"]" | c | C
+  varref := "$" ident | "$" "{" ident "}"   self_pid := "$$"   glob_word := "/"... | "*"...
 [5] if / for / fn / def / return / exit — every variant
-if (1 == 1); then print("yes") else print("no") fi   :@ full form
 if $x > 0; then print("positive") fi                  :@ parens+semicolon+the
 if $x then print("truthy") fi                        :@ parens/semicolon
-if (a >= b); then print("a") else print("b")          :@ fi optional
 if getin("--trust,note"); then print("TRUST") fi       :@ call directly in
-fn add(a,b) { return a+b }        :@ brace block; fn
-def f(a): return $a * 2            :@ one-line body; def
 def add(a,b):                      :@ colon + indented
-def g(x) { return $x + 1 }         :@ legacy form kept
-return          |  return 127      :@ no value / top-level
 [6] Modules / Packages / #icud / Commands / Pipes — variants
-full os                       :@ binds namespace os
-iull http_server              :@ exact synonym of
-import http_server            :@ third form
 from os import system, get_env :@ picks symbols into
 from pkgdemo import add       :@ directory packages
 word="interp-by-dgh"; run_command("echo $word")   :@ dgh interpolates
-echo $word | dd if=/dev/zero bs=1 count=3        :@ bare command
-print("id") | run_command()                     :@ no arg = left text
 print("hello world") | run_command("wc -w")     :@ with arg = left
 print("aa\nbb\ncc") | run_command("grep b") | run_command("wc -l")   :@ chainable
 print("40+2") | eval(pipe)                     :@ any expr on right
-  fastboot("devices")                          :@ real usbfs
   fastboot("encode", "getvar:version")         :@ offline hex of
   fastboot("flash", "boot", "/tmp/boot.img")   :@ download: + chunked
-  mtk("frame", 216, 0, "AB")                   :@ 16-byte big-endian
   mtk("set-da", "/path/to/DA.bin")             :@ inject vendor DA
   mtk("brom")                                  :@ EP0 control write
 [9] Other builtins / CLI / Modes / Env / Diagnostics
 [10] v3 new: TLS certs / download / duo_download / server log &amp; Range
   download("http://127.0.0.1:8080/big.bin")              :@ saved as big.bin
-  download("http://host/a.bin", "/tmp/save.bin")          :@ second arg is
-class P:                          :@ form 1: colon +
-print(p.n, p.inc(), p.add(5))     :@ 10 11 16
-print(p)                          :@ &lt;P object>
 class Q { def __init__(self) { self.n = 0 } }   :@ form 2: brace block
 let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=
-print(f(4))                      :@ 12
-img_preview("a.png")                       :@ default text, ASCII
-img_preview("a.png", "ansi", 64, 24)       :@ no graphics but
-img_preview("a.png", "text", "size=2x2")   :@ size=widthxheight
-img_preview("a.png", "gui")                :@ generates a.png
 grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
-grep("^a", "abc\ndef", "-n", "-v")             :@ [2:def]
 grep("^foo", "/tmp/log.txt", "-c")             :@ count only
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ line list as source
-run_command("echo /tmp/*.txt")                :@ expanded into
-run_command("echo /tmp/**/*.txt")             :@ ** recursion (may
-run_command("echo one &amp;&amp; echo two")           :@ next segment only if
-run_command("echo bg > /tmp/bg.out &amp;")        :@ trailing &amp; is
   hs_set_log_file("access.log") / hs_log_text() / hs_log_count() / DGH_HTTP_ACCESS_LOG  :@ access log
 [12] v5 fix: peek and non-blocking handshake
-print(peek(f, 3), f.read())              :@ ABC  ABCDEFG (file
 print(peek(c, 8, 3000))                  :@ GET /x H, buffer
 print(net_recv(c, 16384))                :@ still the full
 print(peek(tls_conn, 16))                :@ decrypted TLS
 [13] v6 new: official 7-Zip SDK / UnRAR source / setuid / url_decode / stb_image
-7zfile("c", "a.7z", "src.dat")          :@ standard 7z, system
 7zfile("x", "a.7z", "outdir")           :@ extract to dir
-7zfile("t", "a.7z")                     :@ list entry names
 rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ real RAR5 solid
 rarfile("t", "tests/data/rar3-solid.rar")                           :@ list real RAR
-setuid(0, 0)            :@ non-root -> EPERM
-setuid("root")          :@ accepts integer or
 unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ real syscall in user
 print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ UTF-8 Chinese
 print(1e3 + 1) -> 1001                  :@ scientific notation
   SDKOBJ := src/sevenzip_sdk.o src/stb_impl.o src/rar_sdk.o + UnRAR official OBJECTS/LIB_OBJ list (45 .cpp)
   make CC=aarch64-linux-musl-gcc  :@ musl cross, true
-zstfile("c", "a.zst", "in.dat")     :@ real FSE/Huffman
-zstfile("x", "a.zst", "out.dat")    :@ streaming decompress
-zstfile("t", "a.zst")               :@ listmke2fs("ext4", "/tmp/img")          :@ writes superblock
-mke2fs()                            :@ no args -> usage
-mke2fs("ext4", "/tmp/a.img")        :@ ext4 with extents
-mke2fs("ext3", "/tmp/b.img")        :@ real JBD2 journal:
-mke2fs("ext2", "/tmp/c.img")        :@ clean feature set
-print(diff("a.txt", "b.txt"))                    :@ --- a.txt / +++ b
-print(len(diff("a.txt", "a.txt")))               :@ identical files ->
 print(diff("a.txt", "b.txt", "-q"))              :@ brief: just
-print(diff("a.bin", "b.bin", "-i"))              :@ ignore case; handles
-diff("x")                                       :@ too few args ->
-video_preview("a.gif", "text")                   :@ ASCII first frame +
-video_preview("a.gif", "ansi", 20, 8)            :@ true-color ANSI half
-video_preview("a.gif", "gui")                    :@ generates an HTML
-video_preview("a.avi", "text")                   :@ "format: AVI
-video_preview("a.mp4", "text")                   :@ MP4/MOV/MKV
 video_preview("/tmp/no_such_video", "gui")       :@ missing file ->
 window("make", "title", "blue"); window("add", "a line", "green")   :@ desktop form
 window("make", "media", "phone title", "blue")  :@ phone form: also
-window("show")                                   :@ redraw; window("html
-print("$(echo 40+2)")        :@ 40+2
-print("user=$(echo box)")    :@ user=box
 [16] v9 new: speech synthesis / offline resize / -b bytecode / .dghh / Windows build / semantics
 say("CJK text") [DGH_SAY_OUT=a.wav]        :@ each code point ->
 resize2fs("img", "check")          :@ check only, no
-resize2fs("img")                   :@ grow to the target's
-dgh -b main.dgh                   :@ -> main.dghc
-dgh -b main.dgh out.bin          :@ custom name still
-dgh main.dghc                    :@ executes by magic
-dgh --n main.dghc                :@ "dghc bytecode
 [17] v10 new: version v20.0 / getcwd-setcwd / full-source Windows port
-./dgh --version                      :@ dgh-GNU v20.0
+./dgh --version                      :@ dgh-GNU v100.0
 ./dgh -v                            :@ same
 ./dgh                               :@ bare REPL prints the
 ./dgh --login                       :@ login banner also
-print(getcwd())                     :@ absolute path of
-let a=getcwd(); let b=cwd(); print($a == $b)   :@ 1
-setcwd("/tmp"); print(getcwd())     :@ /tmp
-cd("/tmp"); print(getcwd())         :@ /tmp
 setcwd("/no/such/dgh-cwd-dir")     :@ missing dir ->
-make -f Makefile.win                :@ -> dgh.exe (PE32+
 make -f Makefile.win ARCH=32        :@ -> dgh32.exe (PE32
-install.bat                         :@ installs to
 [18] v11 new: Windows build fastboot()/mtk() is now a real WinUSB implementation
 print("usb:", usb_devices())                 :@ usb: []
-print("fb:", fastboot("devices"))            :@ fb: []
-print("mtk:", mtk("devices"))                :@ mtk: []
-print(fastboot("encode","getvar:version"))  :@ encode: 676574766172
-print(mtk("frame",216,0,"AB"))              :@ frame: 4D544B4400000
 print(mtk("set-handshake","a0","5f"))       :@ handshake: 0
 [19] v12 new: pkill() / irm() upload / Windows process + console / wine full-syntax re-check
-pkill("dgh_zzz_no_such_proc", "SIGKILL")  :@ 0 matches -> 0
 pkill("marker", 0, "-f")                  :@ sig=0 probes only
 pkill("pk_target.dgh", 9, "--force")      :@ -f / --force
-irm("https://example.com/upload", "/path/f.zip", "raw=1")     :@ raw bytes +
-[20] v13 new: TLS 1.3 first / js_run / hosts / $% / killall / up_srv / 91 status codes
-print(killall("dgh_zzz_no_such_proc_name", "SIGKILL"))   :@ 0
+[20] v13 new: TLS 1.3 first / js_run / hosts / $% / killall / up_srv / 91 status codesprint(killall("dgh_zzz_no_such_proc_name", "SIGKILL"))   :@ 0
 print(killall("dghka_target", 0))                        :@ 1 (real probe hit
 killall("x") / killall("x", 9, "-f") / killall(1, 9) / killall("x", "NOSUCHSIG")  :@ usage error 2
 print(enxxd("6464"))                  :@ dd
 print(hex_encode(enxxd("410042ff")))  :@ 410042FF
-enxxd("zz")                           :@ invalid hex -> usage
-print("A") &amp;&amp; print("B")                       :@ A B (both segments
-run_command("true") &amp;&amp; print("B")               :@ B
-echo A &amp;&amp; print("B")                           :@ A B (right builtin
-echo A &amp;&amp; print("B") || print("C")              :@ A B (&amp;&amp; tighter than
 echo A &amp;&amp; print(len(split("a,b", ",")))         :@ A 2 (right builtin
-run_command("echo \"a&amp;&amp;b\"") ; print("done")     :@ a&amp;&amp;b done (&amp;&amp; inside
-echo bg &amp;                                      :@ single background &amp;
-open($%,"r").read()         :@ since v18 $% is the
-  ./dgh -e 'print(len("$%"), " [", "$%", "] ", len($%))'   :@ 2  [ $% ]  2
-print(js_run("1+2*3"))                                   :@ 7
 print(js_run("({a:1,b:[2,3]})", "--json"))                :@ {"a":1,"b":[2,3]}
-print(js_run("await Promise.resolve(42)"))                :@ 42
-print(js_run("const f=async()=>await Promise.resolve(42); await f()"))  :@ 42hosts_get()                              :@ full text of /etc
-hosts_set("10.0.0.1 a.test\n")            :@ 17 (atomic write
+print(js_run("const f=async()=>await Promise.resolve(42); await f()"))  :@ 42
+hosts_get()                              :@ full text of /etc
 hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks
   print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown Status | 0 |
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
+notes: .grep( / getcwd() / dgh -b main.dgh / nano.inc / 724 / T_COMMA / dgh_syntax_error / _NET_WM_ICON
+notes: g_dgh_icon_argb / icon_data.inc / hicolor/256x256/apps/dgh.png / gtk-update-icon-cache / Icon=dgh / 1 ICON
+notes: dgh_logo.ico / dgh_logo.bmp / MAKEINTRESOURCEA(1) / MAKEINTRESOURCEW(1) / WM_SETICON / CARDINAL
+notes: x_ChangeProperty / DbgRmOpt / CONIN$ / /dev/tty / unlink / class P:
+notes: debugfs.inc / 1188 / show_super_stats / supported_features / setb / clearb / seti / clri / freeb / freei / zstfile("c", "a.zst" / tests/run.sh / dg_builtin_scan() / getcpu( / weather( / fastboot("devices")
+notes: kill_file / dirsearch / O_RDONLY / O_RDWR / fsync / s_first_data_block / s_blocks_per_group
+notes: s_inodes_per_group / s_inode_size / s_log_block_size / me16 / me32 / me_bit_set / me_dirent / me_dir_tail
+notes: rz_le16 / rz_le32 / rz_read / 0xEF53 / Block count / Filesystem magic number / fsck.ext2 / Pass 5
+notes: dgh_usage_error / wine_syntax.sh / >&amp;* / &amp;>file / unrecognized char / non-ASCII or control char
+notes: features100.inc / logo.inc / logo_data.inc / openapp.inc / dgh_logo.rc / assets/dgh.xml / dgh_logo.png
+notes: DGHLOGO / g_dgh_logo_png / ShellExecuteA / ANDROID_ROOT / build.prop / /system/bin/am / /system/bin/monkey
+notes: LAUNCHER / dg_builtin_scan / dg_is_builtin_name / DG_BIF_C / A_EXPRSTMT / cmd_find_amp / bg=1 / dgh.script
+notes: HKEY_CLASSES_ROOT / IShellLinkW / DefaultIcon / decompile to .dgh source / install now / 474 / 165 / obf.dgh / enc_check_080 / enc_help
+notes: enc_report / b64dec / update-mime-database / DGH_MODULE_ROOT_DEFAULT / cp.copy / logo( / encode.dgh
+notes: findall(f, / apply_from_back / write_one / --at=N / slice(sha256 / ftruncate / PATCH_VERSION / full patch
+notes: splice / backwards / json.set
+notes: sroot.inc / hits.inc / V_HITS / SYS_chroot / SYS_chdir / realpath / GetFullPathNameA / dg_sroot_remap_cmd
+notes: dg_sroot_root / dg_sroot_cwd / g_sroot_root / userns / lpCurrentDirectory / hits_method / hits_from_fd
+notes: HitList / pooled_alloc / g_open_fds / win_compat_post.h / strip_invalid / tcache / SIGABRT / 134 / tmp_err
+notes: OPEN_EXISTING / CREATE_ALWAYS / 2>&amp;1 / uid=
 notes: import base64,os / sys_b85enc / sys_b85dec / base85.dgh / RFC 1924 / decode_strict / encode_file
 notes: decode_to_file / data_url / mime_encode / ALPHABET / 21759 / b85-Python-alphabet-full / WINDRES32
 notes: win_cxx_compat.h / swprintf_s / _vsnwprintf / _UCRT / fpermissive / comutil.h / UNP_VER=20 / method=0x33
@@ -492,8 +394,7 @@ notes: TYPE_APPLICATION_OVERLAY / CreateWindowEx / WM_PAINT / SYSTEM_ALERT_WINDO
 notes: .bat .cmd -> cmd.exe / .msi -> msiexec.exe / SearchPathA / g_ready / XSync / pthread_timedjoin_np 3s
 notes: pthread_cancel / XCloseDisplay / yes.dgh / \\n -> 5c0a0a / ENOSYS / mke2fs.inc / yes.y() / --sava= / box86
 notes: qemu-user-static / partitions / PhysicalDriveN / WMO / dgh_cmd_run / mtk 3725 / Lzma2Enc.c / Lzma2Dec.c
-notes: tools
-notes: boxes_gen.c is a HOSTCC host tool; main Makefile freezes source manifests + flags + header paths + optional runner bytes into src
+notes: toolsnotes: boxes_gen.c is a HOSTCC host tool; main Makefile freezes source manifests + flags + header paths + optional runner bytes into src
 notes: boxes_embed_data.c / $(BOXES_DATA) rule . / boxes_gen 3rd src
 notes: boxes_embed_data.c; boxes_embed.c #include "boxes_embed_data.c" keeps recipe and driver together
 notes: dg_boxes_embed_get / embed_blob / embed_unpack
@@ -520,59 +421,34 @@ notes: __dd_run / T_IF / dd_auto / cp.self_test() / dd.self_test() / dgh-dd/1.0 
 [21] v14 new: yes module / real archive compression / soda-hkp-thnn / --proxy / real windows / installer
 print(confirm("overwrite?"))                  :@ 1
 soda("T_cmd","true"); hkp("T_cmd"); print(thnn("T_cmd"))    :@ 0
-soda("T_e",50); print(hkp("T_e") + thnn("T_e"))             :@ 51
 hkp("nope")                                                  :@ runtime error 1, no
 print(time("--ji=0:0:1"))                                     :@ 1
-[22] v15 fix: X11 real window no longer segfaults / clear no longer hangsXvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, no
-env -u DISPLAY ./dgh -e 'window("make","t","blue")'  :@ explicit error 1:
+[22] v15 fix: X11 real window no longer segfaults / clear no longer hangs
+Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, no
 DGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ headless text mode
 DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ only for dynamic
 [23] v16 new: boxes / fkill / getcpu / weather / make / --yong / --sava / wipefs / .grep
-boxes("rm","x")                      :@ usage error 2
 boxes("box64","./no_such_elf")       :@ explicit error 1
 fkill("chars-in-process", 9, "-FF")  :@ -F ignores process
-print(fkill())                        :@ no args prints usage
-fkill("x",9,"-Z")                     :@ usage error 2
-getcpu()                              :@ prints live CPU
-weather()                             :@ IP location ->
-make() / make("clean")                :@ reads the Makefile
-print(time("--yong"))                 :@ start stopwatch at 0
 time("--yong-shop")                   :@ error 1 if not
-wipefs("/dev/vdc")                    :@ wipe every known
-wipefs("ext4")                        :@ probe all block
 wipefs("/dev/vdc", "--no-act")        :@ report hits only, no
-wipeallfs()                           :@ hint only, touches
 wipeallfs("--no-preserve-wipefs")     :@ probe all block
-open("t.txt",'rw').write("Hello") &amp;&amp; open("t.txt",'r').grep("H")   :@ [Hello]
-print(open("t.txt",'r').grep("H","-c"))                             :@ 1
 [24] v17 new: boxes build-time embedding (zero cmake) / make() upgraded to mini-make
   Windows counterpart: dgh_win/Makefile.win adds .DEFAULT_GOAL := all, HOSTCC, BOXES_DATA rule
-print(make())                         :@ reads the Makefile
-print(make("clean"))                  :@ runs the clean
   variables: NAME = v / NAME := v / NAME ?= v; $(NAME) recursive expansion
 [25] v18 new: full base64/base32 modules / multi-module import / json module / $% semantics / copy-cp-dd
-full base64; print(base64.self_test())          :@ 1; self_test_full()
-full base32; print(base32.encode("hi"))         :@ NBUQ====; decode(NBU
 print(len("\x01")); print(byte("\x01",0))       :@ 1|1|; print("a\$b")
 full base64,os; print(base64.encode("hi")); print(os.path_join("a","b"))       :@ aGk=|a/b|
-full base64; print(base64.encode("hi"))         :@ aGk=; from base64
 full os; print(os.base64_enc("hi"))             :@ aGk=; os.base64_dec(
-full os; print(os.hex("dd"))                   :@ 6464; os.hex("6464"
 full os; print(json_get(os.json("{\"k\":1}"), "k"))   :@ 1; os.json modes
-full os; os.fkill()                            :@ no args still prints
 full os; print(os.os_self_test_newapi())       :@ 1
-full json; print(json.set('{"a": 1}', "a", 9))            :@ {"a": 9}
 $%                                            :@ expands to the
 print("BARE=", $%, " STR=", "$%", " LIT=", '$%')  :@ in a script file all
-open($%, "r").read()                          :@ use this to obtain
 copy("/tmp/test.txt", '/tmp/test-2.txt')       :@ real byte copy
-cp.copy("/tmp/test.txt", "/tmp/test-2.txt")    :@ cp module entry
 dd.if("/dev/zero").of("/tmp/zero.txt").count(1).bs(2).written()   :@ 2; file is 2 bytes
 notes: 3rd/ / /dev/block/ / /proc/partitions
 notes: tools/boxes_gen.c
-[26] v19 new: Windows installer GUI by default (CJK window + hand-drawn progress bar) / -h headless
-dgh-install.exe                              :@ by default opens an
-dgh-install.exe -h / --headless              :@ only an explicit
+[26] v19 new: Windows installer GUI by default (CJK window + hand-drawn progress bar) / -h headlessdgh-install.exe -h / --headless              :@ only an explicit
 notes: -mwindows / -luser32 / -lgdi32 / CreateWindowExW / GetTextFaceW / cands[]
 notes: RegisterClassW / GetCommandLineA / WinMain / GetStdHandle / 65536
 notes: 64 KiB / RGB(0,120,215) / comctl32 / installer_gui_test.sh
@@ -580,12 +456,44 @@ notes: xdotool / xwininfo / convert / #0078D7 / wine64 / PE32+ / PE32
 notes: 480x190 / do_install(Install *s) / install complete / fixed CJK title
 [27] v20 new: Base85 (b85_encode/b85_decode) / base85 module / portable Windows cross-toolchain
 print(b85_decode("W^Zp|VR8"))                       :@ foobar
-print(b85_decode("W&amp;:", 1))                         :@ strict=1 ->
-full base85; print(base85.encode("hello"))          :@ Xk~0{Zv
-full base85; print(base85.pure_encode("hello"))     :@ Xk~0{Zv
-full base85; print(base85.decode("Xk~0{Zv"))        :@ hello
 full base85; print(base85.self_test_vectors())      :@ 1 (24 Python
 full base85; print(base85.self_test_alphabet(), base85.self_test_tools())   :@ 1 1
-  $(TRIP)-as/ld/windres (equivalent to -B), BFLAGS := $(if $(WIN_BINUTILS),-B$(WIN_BINUTILS),)</pre></div>
+  $(TRIP)-as/ld/windres (equivalent to -B), BFLAGS := $(if $(WIN_BINUTILS),-B$(WIN_BINUTILS),)
+[28] v21 new: sroot chroot manager / open-handle hit view unlimited chaining / b85 invalid-char UAF fix
+sroot("--chroot","/root","/bin/echo","hi")        :@ multiple tokens
+run_command("id 2>/dev/null")                    :@ output still
+[29] v22: patch module v3.1 adapts to the hit view / findall(fd,pattern) global builtin demos
+print(len(findall("abcabcabc","bc")), at(findall("abcabcabc","bc"),2))   :@ 3 7 (findall
+from patch import patch_file; print(patch_file("/tmp/x.txt","foo","LONGER-THAN-FOO",0,2,0))   :@ 2 (new module
+examples/patch.dgh --file=... --from=foo --to=ZZ --backup --all       :@ zipfile("c") makes
+examples/patch.dgh --file=... --from=KEEP --delete                    :@ xxKEEPxx -> xxxx
+examples/patch.dgh --file=... --from=AB --to=ZZ --insert              :@ AB -> ZZAB
+examples/patch.dgh --file=... --from=foo --cp=... --to=TO-WINS        :@ --to wins over
+notes: v21 old module patch_file returns 0
+notes: since v18 ($% is the main script path)
+[29] v22 new: dgh-GNU v100.0 / four new builtins / file-type declarations / embedded LOGO / installer interaction
+./dgh (direct-run banner first line)            :@ dgh-GNU v100.0
+full os; print(os.OS_NAME, os.OS_VERSION)       :@ dgh dgh-GNU v100.0
+getsin("prompt: ")                              :@ prints the prompt
+decode_dghc("main.dghc")                       :@ deserializes a
+dg_var_is_command(value)                        :@ after a variable
+[30] v23 new: debugfs builtin (pure-C ext2/3/4 debugger) / redirect &amp; fix / lexer stranger-char regressions
+debugfs("/tmp/a.img","bogus_cmd")                   :@ command-level error
+print(debugfs("$IMG","stat &lt;2>","testb 517","testi 2","imap &lt;2>","features","help"))   :@
+print(debugfs("$IMG","write /tmp/src /hello.txt","mkdir /sub","ln /hello.txt /hard.txt"))   :@
+print(debugfs("$IMG","ls -l /","bmap /hello.txt 0","blocks &lt;12>","ncheck 12 13","icheck 519"))   :@
+print(debugfs("$IMG","sif /hello.txt mode 0600","ssv s_mnt_count 3","rm /hard.txt","ls -l /"))   :@
+[31] v24: no new syntax, only one regression-assertion wording sync
+  check_has "... no node string call ..." src/dgh.c 'DG_BIF_C("js_run")'   :@ old form
+[32] v25 new: nano full-screen editor builtin / app &amp; window icons / debugfs rm options / comma-token semantics fix
+printf 'Hello\017\030' | ./dgh -e "nano(\"a.txt\")"   :@ rc=0 and file
+printf 'ZZ\030N' | ./dgh -e "nano(\"c.txt\")"        :@ ^X N discards
+printf 'QQ\030Y' | ./dgh -e "nano(\"d.txt\")"        :@ ^X Y really saves
+rm [-r|-i|-f|-rf|-ri|-rif] &lt;path>...            :@ GNU-style short-opti
+print(make())                                    :@ mini-make default target
+open("p",'rw').grep("l").read()                   :@ hit-view chaining
+dgh -b main.dgh                                  :@ emits main.dghc
+nano("/tmp/note.txt")                            :@ ^O write, ^X exit
+print(getcwd())                                  :@ named interface</pre></div>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
