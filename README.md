@@ -25,7 +25,7 @@ main .code,main .code pre{background-color:#20162f!important;color:#f4edfb!impor
 <main><div class=hero><div class=logo></div><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-ec920adbb57ec1792b0f75d5600f0f0e/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798693200%3B2662693200&q-key-time=1798693200%3B2662693200&q-header-list=host&q-url-param-list=&q-signature=ba0d07bd9f3a982f42f4adf53a8cc98ccd97222c" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-08b86669b1cf622c9118ca6b407130a6/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798704000%3B2662704000&q-key-time=1798704000%3B2662704000&q-header-list=host&q-url-param-list=&q-signature=6b87bb82c6890bad634ad4283f53343015d177d9" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <div class="code zh" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -124,6 +124,8 @@ hosts_get()                              :@ 返回 /etc/hosts
 hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17（只校验权限与内容
   print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
+补录: handle_ext.inc / 121 / .pwrite( / .nano( / fd_register_path / fd_path / g_open_paths / sys_dkill
+补录: os_proc_dkill / image_size / dgh_pwrite / 与原镜像大小一致
 补录: java_run( / java_vm.inc / 980 / CAFEBABE / MANIFEST.MF / BootstrapMethods / invokedynamic
 补录: makeConcatWithConstants / tableswitch / lookupswitch / gen_java_fixtures.py / libjvm / PATH=/nonexistent
 补录: Calc.class / Concat.class / sysapi.inc / 389 / mkstemp / GetDiskFreeSpaceExA / CreateNamedPipeA / -U= / --user=
@@ -186,7 +188,6 @@ from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_V
 补录: dgh-dd/1.0 / WMO / dgh_cmd_run / 1128 / 静态版实测仍 139
 【21】v14 新特性：yes 模块 / 归档真压缩 / soda-hkp-thnn / --proxy / 真弹窗 / 安装器
 print(confirm("覆盖?"))                       :@ 1soda("T_cmd","true"); hkp("T_cmd"); print(thnn("T_cmd"))    :@ 0
-hkp("nope")                                                  :@ 不存在任务运行时错 1
 print(time("--ji=0:0:1"))                                     :@ 1
 【22】v15 修复：X11 真窗口不再段错误 / clear 不再卡死
 Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","真窗口中文","blue")'  :@ 真弹窗,不再 128+11
@@ -249,8 +250,8 @@ dg_var_is_command(值)                           :@ 变量名展开后判断值�
 assets/dgh.desktop                              :@ Exec=dgh %f
 install.sh（+536）                              :@ 装进 $PREFIX
 【30】v23 新特性：debugfs 内建（纯 C ext2/3/4 调试器）/ 重定向 &amp; 修复 / 词法陌生字符回归
-debugfs("/tmp/a.img","bogus_cmd")                   :@ 命令级错误写进输出文本「未print(debugfs("$IMG","stat &lt;2>","testb 517","testi 2","imap &lt;2>","features","help"))   :@ Inode: 2
-print(debugfs("$IMG","write /tmp/src /hello.txt","mkdir /sub","ln /hello.txt /hard.txt"))   :@ 写后 cat
+debugfs("/tmp/a.img","bogus_cmd")                   :@ 命令级错误写进输出文本「未
+print(debugfs("$IMG","stat &lt;2>","testb 517","testi 2","imap &lt;2>","features","help"))   :@ Inode: 2print(debugfs("$IMG","write /tmp/src /hello.txt","mkdir /sub","ln /hello.txt /hard.txt"))   :@ 写后 cat
 print(debugfs("$IMG","ls -l /","bmap /hello.txt 0","blocks &lt;12>","ncheck 12 13","icheck 519"))   :@ bmap → 519
 print(debugfs("$IMG","sif /hello.txt mode 0600","ssv s_mnt_count 3","rm /hard.txt","ls -l /"))   :@ -rw-------
 【31】v24：无新增语法，仅一处回归断言口径统一
@@ -278,19 +279,20 @@ wt.read(path) / wt.red(path,"HI") / wt.size(path) / wt.exists(path) / wt.lines(p
 【35】v28 新特性：java_run 内嵌 JVM 解释内核 / sysapi 七内建 / mkimge 任意目录 / -U 伪装标识 / dgh-init.d.c
 mktemp() / mktemp("d") / mktemp("模板XXXXXX")     :@ 真创建唯一文件
 cmp(a,b)                                          :@ 都是文件时逐字节比较返回首
-mknod("路径","c"/"b"/"p"/"f",主,次)              :@ Linux 真
 df("/")                                            :@ Linux statvfs
-dkill("含有的东西",信号,兜底信号)                  :@ 按 /proc
 rebootpid(pid)                                     :@ 读出可执行与命令行
 mkimge("c","输出镜像","源目录")                    :@ 三参数形式显式指定;原有
-print(java_run("Hello.class"))                       :@ 内嵌 JVM 解释 class
-print(java_run("app.jar"))                            :@ 解 zip + MANIFEST 主类
-print(mktemp("d"))                                    :@ 真创建唯一目录
-print(cmp("/tmp/a","/tmp/b"))                         :@ 首个差异偏移
-print(df("/"))                                        :@ statvfs 使用率
 print(mknod("/tmp/fifo","p"))                         :@ 真建 FIFO
 print(download(u,"-U=Mozilla/5.0"))                   :@ 伪装 UA
-print(make())                                         :@ mini-make 默认目标</pre></div>
+【36】v29 新特性：open 句柄接龙 .replace/.pwrite/.nano / os.dkill / wt.pwrite / mkimge 原大小
+open("/tmp/t.txt","rw").replace("HI","HI\nHI")     :@ 全局替换所有命中段（含
+wt.replace(path,needle,data)                        :@ 从原来的 findall(
+open("/tmp/t.txt","rw").replace("HI","X")              :@ 全局替换次数
+open("/tmp/t.txt","rw").pwrite("Z",0)                   :@ 真定位写不截断
+open("/tmp/t.txt","rw").nano()                           :@ 句柄接龙内嵌编辑器
+full os; print(os.dkill("nope"))                         :@ sys_dkill 转发
+full wt; print(wt.pwrite(p,"Z",3))                       :@ wt 真定位写
+print(make())                                             :@ mini-make 默认目标</pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= is not a joiner, x=1 becomes assignment)
@@ -389,6 +391,8 @@ hosts_get()                              :@ full text of /etc
 hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks
   print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown Status | 0 |
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
+notes: handle_ext.inc / 121 / .pwrite( / .nano( / fd_register_path / fd_path / g_open_paths / sys_dkill
+notes: os_proc_dkill / image_size / dgh_pwrite / same size as original image
 notes: java_run( / java_vm.inc / 980 / CAFEBABE / MANIFEST.MF / BootstrapMethods / invokedynamic
 notes: makeConcatWithConstants / tableswitch / lookupswitch / gen_java_fixtures.py / libjvm / PATH=/nonexistent
 notes: Calc.class / Concat.class / sysapi.inc / 389 / mkstemp / GetDiskFreeSpaceExA / CreateNamedPipeA / -U=
@@ -421,9 +425,9 @@ notes: splice / backwards / json.set
 notes: sroot.inc / hits.inc / V_HITS / SYS_chroot / SYS_chdir / realpath / GetFullPathNameA / dg_sroot_remap_cmd
 notes: dg_sroot_root / dg_sroot_cwd / g_sroot_root / userns / lpCurrentDirectory / hits_method / hits_from_fd
 notes: HitList / pooled_alloc / g_open_fds / win_compat_post.h / strip_invalid / tcache / SIGABRT / 134 / tmp_err
-notes: OPEN_EXISTING / CREATE_ALWAYS / 2>&amp;1 / uid=
-notes: import base64,os / sys_b85enc / sys_b85dec / base85.dgh / RFC 1924 / decode_strict / encode_file
-notes: decode_to_file / data_url / mime_encode / ALPHABET / 21759 / b85-Python-alphabet-full / WINDRES32notes: win_cxx_compat.h / swprintf_s / _vsnwprintf / _UCRT / fpermissive / comutil.h / UNP_VER=20 / method=0x33
+notes: OPEN_EXISTING / CREATE_ALWAYS / 2>&amp;1 / uid=notes: import base64,os / sys_b85enc / sys_b85dec / base85.dgh / RFC 1924 / decode_strict / encode_file
+notes: decode_to_file / data_url / mime_encode / ALPHABET / 21759 / b85-Python-alphabet-full / WINDRES32
+notes: win_cxx_compat.h / swprintf_s / _vsnwprintf / _UCRT / fpermissive / comutil.h / UNP_VER=20 / method=0x33
 notes: ZIP64 / EOCD / dnsdgh.dgh / WROOT / Xk~0{Zy&lt;MXa%^M
 notes: USBDEVFS_CONTROL / stbi_load_from_memory / .heic / rar_sdk.cpp / RAR1.5 / fsck.ext4 -fn / sevenzip_sdk.c
 notes: zstd_sdk.c / dg_verify_sha / tls12_rec_peek / tls12_client_start / extras2.inc / last_status / \0\0
@@ -463,7 +467,6 @@ notes: __dd_run / T_IF / dd_auto / cp.self_test() / dd.self_test() / dgh-dd/1.0 
 [21] v14 new: yes module / real archive compression / soda-hkp-thnn / --proxy / real windows / installer
 print(confirm("overwrite?"))                  :@ 1
 soda("T_cmd","true"); hkp("T_cmd"); print(thnn("T_cmd"))    :@ 0
-hkp("nope")                                                  :@ runtime error 1, no
 print(time("--ji=0:0:1"))                                     :@ 1
 [22] v15 fix: X11 real window no longer segfaults / clear no longer hangs
 Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, no
@@ -472,9 +475,9 @@ DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ on
 [23] v16 new: boxes / fkill / getcpu / weather / make / --yong / --sava / wipefs / .grep
 boxes("box64","./no_such_elf")       :@ explicit error 1
 fkill("chars-in-process", 9, "-FF")  :@ -F ignores process
-time("--yong-shop")                   :@ error 1 if not
-wipefs("/dev/vdc", "--no-act")        :@ report hits only, no
-wipeallfs("--no-preserve-wipefs")     :@ probe all block[24] v17 new: boxes build-time embedding (zero cmake) / make() upgraded to mini-make
+time("--yong-shop")                   :@ error 1 if notwipefs("/dev/vdc", "--no-act")        :@ report hits only, no
+wipeallfs("--no-preserve-wipefs")     :@ probe all block
+[24] v17 new: boxes build-time embedding (zero cmake) / make() upgraded to mini-make
   Windows counterpart: dgh_win/Makefile.win adds .DEFAULT_GOAL := all, HOSTCC, BOXES_DATA rule
   variables: NAME = v / NAME := v / NAME ?= v; $(NAME) recursive expansion
 [25] v18 new: full base64/base32 modules / multi-module import / json module / $% semantics / copy-cp-dd
@@ -530,8 +533,8 @@ print(debugfs("$IMG","sif /hello.txt mode 0600","ssv s_mnt_count 3","rm /hard.tx
 [32] v25 new: nano full-screen editor builtin / app &amp; window icons / debugfs rm options / comma-token semantics fix
 printf 'Hello\017\030' | ./dgh -e "nano(\"a.txt\")"   :@ rc=0 and file
 printf 'ZZ\030N' | ./dgh -e "nano(\"c.txt\")"        :@ ^X N discards
-printf 'QQ\030Y' | ./dgh -e "nano(\"d.txt\")"        :@ ^X Y really saves
-rm [-r|-i|-f|-rf|-ri|-rif] &lt;path>...            :@ GNU-style short-opti[33] v26 new: while/break/continue syntax / re regex module / sqlite3 / mkimge / red / unset / split / for-in engine speedup
+printf 'QQ\030Y' | ./dgh -e "nano(\"d.txt\")"        :@ ^X Y really savesrm [-r|-i|-f|-rf|-ri|-rif] &lt;path>...            :@ GNU-style short-opti
+[33] v26 new: while/break/continue syntax / re regex module / sqlite3 / mkimge / red / unset / split / for-in engine speedup
 re.fullmatch("a(b|c)+d","abcbcd")                 :@ whole-string match
 re.search("[0-9]+","ab12cd")                      :@ first match start
 re.sub("(\\w+)-(\\w+)","\\2:\\1","ab-cd ef-gh")    :@ backrefs \1..\9
@@ -549,16 +552,18 @@ mktemp() / mktemp("d") / mktemp("tmplXXXXXX")     :@ really creates a
 cmp(a,b)                                          :@ both files: byte
 mknod("path","c"/"b"/"p"/"f",major,minor)         :@ Linux real mknod(2)
 df("/")                                            :@ Linux statvfs
-dkill("substring",signal,fallback)                :@ matches a substring
 rebootpid(pid)                                     :@ reads exe and
 mkimge("c","out.img","srcdir")                    :@ three-arg form with
-print(java_run("Hello.class"))                       :@ embedded JVM interprets class
-print(java_run("app.jar"))                            :@ unzip + MANIFEST main class
-print(mktemp("d"))                                    :@ real unique directory
-print(cmp("/tmp/a","/tmp/b"))                         :@ first differing offset
-print(df("/"))                                        :@ statvfs usage rate
 print(mknod("/tmp/fifo","p"))                         :@ real FIFO
 print(download(u,"-U=Mozilla/5.0"))                   :@ UA override
-print(make())                                         :@ mini-make default target</pre></div>
+[36] v29 new: open-handle chaining .replace/.pwrite/.nano / os.dkill / wt.pwrite / mkimge exact original size
+open("/tmp/t.txt","rw").replace("HI","HI\nHI")     :@ replaces every
+wt.replace(path,needle,data)                        :@ changed from
+open("/tmp/t.txt","rw").replace("HI","X")              :@ global replace count
+open("/tmp/t.txt","rw").pwrite("Z",0)                   :@ real positional write
+open("/tmp/t.txt","rw").nano()                           :@ handle chains to editor
+full os; print(os.dkill("nope"))                         :@ sys_dkill forwarding
+full wt; print(wt.pwrite(p,"Z",3))                       :@ wt positional write
+print(make())                                             :@ mini-make default target</pre></div>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
