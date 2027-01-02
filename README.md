@@ -17,15 +17,15 @@ h2{border-bottom:1px solid #f0d8e8;padding-bottom:6px}
 .code{background:#20162f;color:#f4edfb;padding:16px;border-radius:12px;border:1px solid #5b4780;margin:0 0 12px;font:13px/1.75 monospace;white-space:pre-wrap;word-break:break-word}
 .code pre{margin:0;padding:0;background:transparent;color:inherit;font:inherit;white-space:pre-wrap;word-break:break-word;border:0;border-radius:0}
 main .code,main .code pre{background-color:#20162f!important;color:#f4edfb!important}
-.code.en{display:none}#lang:checked~main .code.zh{display:none}#lang:checked~main .code.en{display:block}.logo{width:128px;height:128px;margin:0 auto 14px;border-radius:28px;background-image:url(data:image/png;base64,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);background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:0 14px 34px #ff5fa244,0 0 0 1px #ffffffcc}
-footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
-</head><body><input type=checkbox id=lang>
+.code.en{display:none}#lang:checked~main .code.zh{display:none}#lang:checked~main .code.en{display:block}.logo{width:128px;height:128px;margin:0 auto 14px;border-radius:28px;background-image:url(data:image/png;base64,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);background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:0 14px 34px #ff5fa244,0 0 0 1px #ffffffcc}footer{text-align:center;color:#9b8aa8;font-size:12px;padding:24px 0}</style>
+</head><body>
+<input type=checkbox id=lang>
 <label id="switch" class=t for=lang title="Switch language" data-z="EN" data-e="ZH"></label>
 <header><b class=t data-z="dgh官方网站" data-e="dgh Official Site"></b><small>DGH LANGUAGE · OFFICIAL SITE · dgh-GNU v100.0</small></header>
 <main><div class=hero><div class=logo></div><div class=k>✦ THE OFFICIAL HOME OF DGH ✦</div>
 <h1 class=t data-z="dgh官方网站" data-e="dgh Official Site"></h1>
 <p class=t data-z="纯 C99 静态链接脚本语言：真 socket、真 syscall、真 usbfs 刷机协议，自带模块与交替解析器。" data-e="Pure C99, statically linked scripting language: real sockets, real syscalls, real usbfs flashing, bundled modules and alternating parsers."></p>
-<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-3c807924805ff07223076f74fd3b582c/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798862400%3B2662862400&q-key-time=1798862400%3B2662862400&q-header-list=host&q-url-param-list=&q-signature=eec24bb349e44934ae2166f6911b0c6a58d18d85" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
+<a class="btn t" id=dl href="https://hunyuan-prod-1258344703.cos.ap-guangzhou.myqcloud.com/artifacts/1080/ce302cdc57504462a8661aa1147b32a7/0RfHTAOHgrA/task-79d882f42d541b2a1585f59f964c1949/dgh-language.tar.xz?q-sign-algorithm=sha1&q-ak=AKIDwrkwugEXbQ0MTLxTwBCzYu1tYzDE2tWu&q-sign-time=1798884000%3B2662884000&q-key-time=1798884000%3B2662884000&q-header-list=host&q-url-param-list=&q-signature=1836a67f167bebb83d002552e02eb12ffd8d51f5" data-z="↓ 下载源码" data-e="↓ Download Source"></a>
 <p class="hint t" data-z="点击跳转到新版 dgh-language.tar.xz 源码直链" data-e="Jumps to the latest dgh-language.tar.xz source tarball"></p></div>
 <h2 class=t data-z="语法总览 · 全部形态与变体（spec.md v1）" data-e="Syntax Reference · All Forms & Variants (spec.md v1)"></h2>
 <div class="code zh" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=zh>【1】词法 / 注释 / 记号 / glob
@@ -79,10 +79,10 @@ grep("^foo", "/tmp/log.txt", "-c")             :@ 只给计数
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ 行列表作源
 【12】v5 修复：peek 与握手不卡死
 print(peek(c, 8, 3000))                  :@ GET /x H，缓冲不动
-print(net_recv(c, 16384))                :@ 仍是完整请求
-print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀
+print(net_recv(c, 16384))                :@ 仍是完整请求print(peek(tls_conn, 16))                :@ TLS 已解密明文前缀
 【13】v6 新特性：官方 7-Zip SDK / UnRAR 公开源码 / setuid / url_decode / stb_image
-7zfile("x", "a.7z", "outdir")           :@ 解到目录并逐字节还原rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ 真 RAR5 固实归档
+7zfile("x", "a.7z", "outdir")           :@ 解到目录并逐字节还原
+rarfile("x", "tests/data/rar5-solid.rar", "/tmp/dgh_rarx_solid")   :@ 真 RAR5 固实归档
 rarfile("t", "tests/data/rar3-solid.rar")                           :@ 列出真 RAR 条目
 unshare -Ur ./dgh -e 'setuid(0,0); print(geteuid())'   :@ 用户命名空间内真调
 print(url_decode("%E5%85%A8%E9%98%B2v20.0.zip"))    :@ 全防v20.0.zip
@@ -141,10 +141,10 @@ from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_V
 补录: makeConcatWithConstants / tableswitch / lookupswitch / gen_java_fixtures.py / libjvm / PATH=/nonexistent
 补录: Calc.class / Concat.class / sysapi.inc / 389 / mkstemp / GetDiskFreeSpaceExA / CreateNamedPipeA / -U= / --user=
 补录: User-Agent / IrmAgent / download.inc / /etc/init.d/dgh-init / DGH_INIT_ROOT / __dghcache__ / 任意名字目录
-补录: re.findall / re_guard / re_guard_at / sys_time / sys_exists / wt.dgh / WT_NAME / WT_VERSION / write-through
-补录: wine_syntax_persist.sh / warm-up / /data/dghwine_case / 本轮新增接口 / \d / \2:\1 / cd:ab / wine_cases / v26 字面串
+补录: re.findall / re_guard / re_guard_at / sys_time / sys_exists / wt.dgh / WT_NAME / WT_VERSION / write-through补录: wine_syntax_persist.sh / warm-up / /data/dghwine_case / 本轮新增接口 / \d / \2:\1 / cd:ab / wine_cases / v26 字面串
 补录: literal in v26
-补录: while ( / A_WHILE / A_BREAK / A_CONTINUE / DGH_WHILE_MAX_ITER / g_loop_depth / bc_opt / re( / re.match / re.inc补录: re.dgh / Thompson NFA / __re_match / __re_sub / __re_error / RE_STEP_MAX / re_vm / sqlite3( / sqlite3.inc
+补录: while ( / A_WHILE / A_BREAK / A_CONTINUE / DGH_WHILE_MAX_ITER / g_loop_depth / bc_opt / re( / re.match / re.inc
+补录: re.dgh / Thompson NFA / __re_match / __re_sub / __re_error / RE_STEP_MAX / re_vm / sqlite3( / sqlite3.inc
 补录: sqlite_master / __sqlite3_ver / varint / serial type / mkimge.inc / ANDROID! / page_size / ramdisk.gz
 补录: recovery_dtbo / meta.txt / red( / red_core / .red( / unset( / list_push / for_expand_cmd / for_eval_frag
 补录: NUM OP NUM / DGH_SELF_MARK
@@ -187,11 +187,11 @@ from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_V
 补录: DGH_BOXES_CC 指定编译器;DGH_BOXES_EMBED_BOX64 / DGH_BOXES_EMBED_BOX86 构建期内嵌已编译执行器字节 / 全程零 cmake、不联网、不假设装 box64
 补录: box86;全没着落给明确诊断（源码位置 / 编译器 / DGH_BOXES_RUNNER）,绝不假装成功 / 内嵌配方只收可移植核心;dynarec
 补录: &lt;arch> 由上游 CMake 按 host 架构择一编译,裸 cc 编不了,留给内嵌 blob / 系统执行器 / run.sh 核验 src / box64context.c
-补录: dg_boxes_manifest_box86 / strings . / grep -qF '"cmake"' 必须失败 / 「全程不需要 cmake」
-补录: $@ 与 $&lt; 自动变量;tab recipe;\ 续行;%.o: %.c 模式规则;order-only |;.PHONY;@ / - 前缀;依赖图递归 + mtime;clean 后能全量编出 dgh 自己
+补录: dg_boxes_manifest_box86 / strings . / grep -qF '"cmake"' 必须失败 / 「全程不需要 cmake」补录: $@ 与 $&lt; 自动变量;tab recipe;\ 续行;%.o: %.c 模式规则;order-only |;.PHONY;@ / - 前缀;依赖图递归 + mtime;clean 后能全量编出 dgh 自己
 补录: MkVar / MkRule / mk_wmatch 纯字符串通配 * ? 静态版友好 / mk_wildcard / mk_stem / mk_patsubst / mk_build / DGH_WIPE_
 补录: --sava= / qemu-user-static / Lzma2Enc.c / Lzma2Dec.c / dlmopen / XEvent / nw_utf8_ascii / rb20_encode
-补录: --proxy= / WinUsb_Initialize / rar.hpp.gch / yes.y() / mbedTLS / 未定义的变量 / $(命令)→stdout 原样文本插入 / 这不是 WinUSB补录: 14 项断言 / 默认禁用才安全 / $(wildcard / $(patsubst / $(filter-out / CLOCK_MONOTONIC / base64.dgh / base32.dgh
+补录: --proxy= / WinUsb_Initialize / rar.hpp.gch / yes.y() / mbedTLS / 未定义的变量 / $(命令)→stdout 原样文本插入 / 这不是 WinUSB
+补录: 14 项断言 / 默认禁用才安全 / $(wildcard / $(patsubst / $(filter-out / CLOCK_MONOTONIC / base64.dgh / base32.dgh
 补录: pure_encode / pure_decode / b32_stream / b32_dec_stream / RFC 4648 / 160 / is_canonical / \1\2 / 双字节哨兵
 补录: A_IMPORT / sys_fkill / sys_jsonparse / json.dgh / fn set(o, k, v) / json_deep / json_del / json_merge
 补录: json_equal / json_paths / set_deep / os.copy / __dd_run / T_IF / dd_auto / cp.self_test() / dd.self_test()
@@ -223,7 +223,6 @@ full os; print(os.os_self_test_newapi())       :@ 1
 $%                                            :@ 展开成当前主脚本文件自身的
 print("BARE=", $%, " STR=", "$%", " LIT=", '$%')  :@ 脚本文件里三者都是同一绝对
 cp.copy("/tmp/test.txt", "/tmp/test-2.txt")    :@ cp 模块入口同一后端
-dd.if("/dev/zero").of("/tmp/zero.txt").count(1).bs(2).written()   :@ 2;文件 2 字节
 补录: 3rd/ / /dev/block/ / /proc/partitions
 【26】v19 新特性：Windows 安装器默认 GUI（中文窗口 + 自绘进度条）/ -h 无头
 dgh-install.exe -h / --headless              :@ 只有显式给才走纯命令行
@@ -243,19 +242,18 @@ full base85; print(base85.encode("hello world"), ",", base85.pure_encode("hello 
 补录: json.set
 【28】v21 新特性：sroot 切根管理层 / open 句柄命中视图无限接龙 / b85 非法字符 UAF 修复
 sroot("--chroot","/root","/bin/echo","hi")        :@ 多 token
-run_command("id 2>/dev/null")                    :@ 输出仍含 uid=
 【29】v22 特性：patch 模块 v3.1 适配命中视图 / findall(fd,模式) 全局内建演示与举例
 print(len(findall("abcabcabc","bc")), at(findall("abcabcabc","bc"),2))   :@ 3 7（findall
 from patch import patch_file; print(patch_file("/tmp/x.txt","foo","LONGER-THAN-FOO",0,2,0))   :@ 2（新模块不等长替换两处
 examples/patch.dgh --file=... --from=foo --to=ZZ --backup --all       :@ 改前 zipfile("c
 examples/patch.dgh --file=... --from=KEEP --delete                    :@ xxKEEPxx →
-examples/patch.dgh --file=... --from=AB --to=ZZ --insert              :@ AB → ZZAB
-examples/patch.dgh --file=... --from=foo --cp=... --to=TO-WINS        :@ --to 优先于 --cp
+examples/patch.dgh --file=... --from=AB --to=ZZ --insert              :@ AB → ZZABexamples/patch.dgh --file=... --from=foo --cp=... --to=TO-WINS        :@ --to 优先于 --cp
 补录: v21 旧模块 patch_file 返回 0
 【29】v22 新特性：dgh-GNU v100.0 / 四个新内建 / 文件类型声明 / LOGO 内嵌 / 安装器交互改版
 ./dgh （直接运行 banner 首行）                  :@ dgh-GNU v100
 full os; print(os.OS_NAME, os.OS_VERSION)       :@ dgh dgh-GNU
-getsin("请输入: ")                              :@ 终端打印提示复用 bc.inc 的 bc_load（同一套魔数/校验/滚动异或）,再走自己的 AST → 源码 pretty printer;产物首行 :@ decode_dghc
+getsin("请输入: ")                              :@ 终端打印提示
+  复用 bc.inc 的 bc_load（同一套魔数/校验/滚动异或）,再走自己的 AST → 源码 pretty printer;产物首行 :@ decode_dghc
 dg_var_is_command(值)                           :@ 变量名展开后判断值是不是「
 assets/dgh.desktop                              :@ Exec=dgh %f
 install.sh（+536）                              :@ 装进 $PREFIX
@@ -310,20 +308,19 @@ patch 示例行修整:模块注释里原本有未加 :@ 前缀的裸 print
 【40】v33 新特性：boxes 构建期真编译 box64.o/box86.o / 六级查找 / 第 6 级默认关闭 / 配方按架构过滤
 【41】v34 新特性：fprintf（C printf(3) 格式化写流）/ 句柄 splice 接龙 / 无 libm 浮点内核
 三种流:
-fprintf("stderr",...)                           :@ 写真 stderr
 格式串:%[flags][width][.precision][length]conversion
   length hh h l ll L z j t（按位宽截断整数;L 用于浮点）
   %n 明确报错（无写回调用者变量语义,不静默吞）;%% 输出字面 %;参数不足/未知转换给中文诊断,多余参数忽略
 0 处 fork/execve/popen/system,不调外部 printf(1),不依赖 cmake/第三方库
   [%*.*f][%.*s] -> [     3.142][A BC];返回写入字节数 5;不自动加换行（文件恰 2 字节）
-  inf/nan/-0 与 glibc 一致:inf -nan -0.000000 2 4
-print(fprintf("stdout","a=%d\n",7))                        :@ 基本格式化,返回字节数
+  inf/nan/-0 与 glibc 一致:inf -nan -0.000000 2 4print(fprintf("stdout","a=%d\n",7))                        :@ 基本格式化,返回字节数
 【42】v35 新特性：import 脚本不再 SIGABRT / 登记表去重 / 致命错误传播 / 错误路径水位回滚 / dd 默认参数
 补录:本版无新内建新语法,是四组崩溃与泄漏修复 + dd 参数放宽 + Windows socket 兼容。
 补录:1) import「脚本」(非模块) 顶层 exit 不再 SIGABRT(6):夹具
 补录:tests/cases/import_script_exit.dgh 顶层 usage(); exit(2),旧 import 打印用法后
 补录:free(): double free detected in tcache 2 / Aborted(134)。
-补录:根因 load_module 把池管理的 pdir 直接挂 rt->script_dir,模块顶层 exit() 触发补录:dgh_cleanup() 裸 free(script_dir) 后又遍历 g_strpool 再 free(pdir)。
+补录:根因 load_module 把池管理的 pdir 直接挂 rt->script_dir,模块顶层 exit() 触发
+补录:dgh_cleanup() 裸 free(script_dir) 后又遍历 g_strpool 再 free(pdir)。
 补录:修复:script_dir 所有权归 rt(rt_init malloc、dgh_cleanup 裸 free),load_module
 补录:挂 strdup(pdir) 裸副本(tmpdir=strdup(pdir),恢复时 free(tmpdir) 与
 补录:pooled_free(pdir) 各归各);bif_exit 在 g_loading_n>0 时不 exit() 宿主,转语句级诊断;
@@ -364,10 +361,55 @@ print(fprintf("stdout","a=%d\n",7))                        :@ 基本格式化,�
 补录:版本号仍 dgh-GNU v100.0,回归 make check 仍 1128 项断言;
 补录:tests/run.sh +7334、wine_syntax.sh +3274、wine_syntax_persist.sh +4364 补断言。
 补录:#icud 目录包相对路径以包目录为基准;按脚本跑用 #icud 脚本.dgh 或直接 dgh 脚本.dgh。
+【43】v36 新特性：/* */ 跨行长注释 / index 接口（str.index 语义）/ postfix 共用后缀 / rebootpid 重启 stdin 脚本修复
+补录:本版有新语法 + 新内建各一,外加 rebootpid 重启修复。
+补录:1) /* ... */ 跨行长注释（Java/C 风格,新增词法）:
+补录:词法层扫描到收尾符,内部换行按个数补发 T_NEWLINE 保住「按行分句」语义;
+补录:单行注释等价空白,不影响前后语句;字符串里的 /* 与 */ 不走注释分支,逐字保留。
+补录:未闭合给明确语法诊断「未闭合的 /* 长注释（缺少 */）」+ 文件:行:列 + 源码指针,
+补录:只丢当前行,后续语句照常;Lexer 结构新增 nl_pending,dgh.h 同步。
+补录:实测:/* 单行长注释 */ 后 print("A")、跨三行注释后 print("B")、
+补录:print("/* 不是注释 */") 输出 A|B|/* 不是注释 */|;未闭合诊断 1 条。
+补录:2) 解析器把 .字段 / (调用) 后缀抽成共用 postfix()（static Ast* postfix）:
+补录:字符串字面量也能接龙,与 mod.fn() 走同一套解析（Python 风格）;
+补录:A_STR 与标识符分支都 return postfix(p,...) ;新增 seek_to() 复位词法位置。
+补录:3) index 内建（Python str.index 语义,src/index.inc 48 行,两平台逐字一致,
+补录:features.inc 单点包含,DG_BIF_C("index") 进动态注册表）:
+补录:index(源,子串[,起始[,结束]]) -> 首次出现的字节偏移（0 基,相对整个源）;
+补录:找不到给运行时诊断（Python 抛 ValueError;findall() 才是取全部命中）;
+补录:源可为字符串或 open() 句柄（句柄 fstat + pread 从 0 读,不动当前偏移）,
+补录:按字节匹配、二进制安全;起始/结束支持负值（相对末尾）并 clamp（index_clamp）,
+补录:空子串返回起始;句柄方法白名单扩到 .index(子串)。
+补录:接龙三种写法:f=open(p,m).read(); f.index("子串")、
+补录:open(p,m).read().index("子串")、open(p,m).index("子串");
+补录:index(字符串,子串) 全名形式同份实现,字符串没有别的方法时给「字符串没有 .%s() 方法」诊断。
+补录:实测:index("HELLO WORLD","WORLD") -> 6;"HELLO WORLD".index("O") -> 4;
+补录:open(...).read().index("WORLD") -> 6;open(...).index("HELLO") -> 0;
+补录:index("abcabc","abc",2) -> 3;负起始 index("abcabc","bc",-3) -> 4;
+补录:index("abc","zz") 明确「子串 «zz» 未找到」。
+补录:4) rebootpid 重启 stdin 脚本不再挂进交互 shell（src/sysapi.inc +2646,两平台逐字一致）:
+补录:复现:dgh - &lt;&lt;'DGH' sleep(80) DGH 后台后 rebootpid(该PID),新实例继承调用者
+补录:stdio,dgh - 读到调用者终端/管道就进 REPL 打印 banner 与 >> 把命令挂住。
+补录:修复（Linux,终止前采集,因为 /proc/&lt;pid> 随进程消失）:读 /proc/&lt;pid>/cmdline
+补录:原始 NUL 分隔串精确还原 argv（不再用 sa_procs 把 NUL 换空格按空格切,
+补录:带空格参数不再切错）,并 readlink 读 fd/0、fd/1、fd/2 真实来源;
+补录:fd/0 是可读普通文件 -> 新实例重定向到该文件真重放脚本;pipe:/socket:/tty
+补录:内容已被原进程读走不可重放 -> stdin=/dev/null,dgh - 读 EOF 立即退出,
+补录:绝不进交互 shell;子进程 setsid() 脱离会话;stdout/stderr 也不继承调用者管道补录:（普通文件则追加,否则 /dev/null）,banner 不会打到调用方输出;
+补录:execv 优先用 /proc/&lt;pid>/exe 绝对路径,再回落 argv[0]/execvp。
+补录:Windows 侧 STARTF_USESTDHANDLES 把 0/1/2 全指 NUL 设备,避免 wine 下同样挂住;
+补录:诊断如实写明「可重放文件」或「管道/终端,脚本内容不可重放」。
+补录:实测:heredoc(pipe) 用例调用输出无 banner/无 >>/无残留 REPL 进程,
+补录:且诊断「不可重放,新实例 stdin=/dev/null」1 条;
+补录:dgh - &lt; /tmp/rp_script.dgh 用例新实例存活并真重跑 sleep(30)。
+补录:版本号仍 dgh-GNU v100.0,回归 make check 仍 1128 项断言;
+补录:tests/run.sh +4051、wine_syntax.sh +1215、wine_syntax_persist.sh +1596 补断言。
 open(p,"rw").fprintf("%s","hi")                          :@ 句柄 splice 接龙
 print(qemu("self_test"))                                  :@ 内嵌 guest 自检 1
 full dd; print(dd.self_test_deep())                       :@ 73400390 字节真写盘
-full patch; print(patch.patch_file(p,"HI","Q",0,1,0,"--at=2"))  :@ 第 7 参直传</pre></div>
+full patch; print(patch.patch_file(p,"HI","Q",0,1,0,"--at=2"))  :@ 第 7 参直传
+补录:index 内核 static Val bif_index;sysapi 读 /proc/%ld/cmdline,
+补录:execv(exe,argv) 优先用 /proc/&lt;pid>/exe 绝对路径。</pre></div>
 <div class="code en" style="background:#20162f;color:#f4edfb;white-space:pre-wrap"><pre class=en>[1] Lexis / Comments / Tokens / Glob
 :@ colon comment (to
 ident := [A-Za-z_][A-Za-z0-9_/-]*  (= is not a joiner, x=1 becomes assignment)
@@ -396,7 +438,8 @@ and_expr := cmp_expr { "&amp;&amp;" cmp_expr }
 cmp_expr := add_expr { ("=="|"!="|"&lt;"|">"|"&lt;="|">=") add_expr }
 add_expr := mul_expr { ("+"|"-") mul_expr }    mul_expr := unary { ("*"|"/"|"%") unary }
 unary := ("!"|"-") unary | primary             block := { stmt_sep | stmt }
-v4 ext: T_CLASS token; class_stmt := "class" ident ( ":" indented block | "{" block "}" ); V_INST value; A_FN.is_class; A_ASSIGN with . name writes instance Envlexis: string := single/double or triple quoted; escape := "\"(n t r a b f v e E $ \ " ' | x hex{1,2} | oct{1,3} | color)
+v4 ext: T_CLASS token; class_stmt := "class" ident ( ":" indented block | "{" block "}" ); V_INST value; A_FN.is_class; A_ASSIGN with . name writes instance Env
+lexis: string := single/double or triple quoted; escape := "\"(n t r a b f v e E $ \ " ' | x hex{1,2} | oct{1,3} | color)
   color := (c|C|color|colour)"["color_spec"]" | (c|C|color|colour)"["sgr_params"m"["]"]" | c | C
   varref := "$" ident | "$" "{" ident "}"   self_pid := "$$"   glob_word := "/"... | "*"...
 [5] if / for / fn / def / return / exit — every variant
@@ -418,8 +461,7 @@ print("aa\nbb\ncc") | run_command("grep b") | run_command("wc -l")   :@ chainabl
 [10] v3 new: TLS certs / download / duo_download / server log &amp; Range
   download("http://127.0.0.1:8080/big.bin")              :@ saved as big.bin
 class Q { def __init__(self) { self.n = 0 } }   :@ form 2: brace block
-let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=
-grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
+let m = __import__("base64"); print(m.encode("hi"))   :@ aGk=grep("^a", "abc\ndef\naaa")                    :@ [abc, aaa]
 grep("^foo", "/tmp/log.txt", "-c")             :@ count only
 grep("^b", json_parse('["aa","bb","bc"]'))     :@ line list as source
   hs_set_log_file("access.log") / hs_log_text() / hs_log_count() / DGH_HTTP_ACCESS_LOG  :@ access log
@@ -453,7 +495,6 @@ make -f Makefile.win ARCH=32        :@ -> dgh32.exe (PE32
 print("usb:", usb_devices())                 :@ usb: []
 print(mtk("set-handshake","a0","5f"))       :@ handshake: 0
 [19] v12 new: pkill() / irm() upload / Windows process + console / wine full-syntax re-check
-pkill("marker", 0, "-f")                  :@ sig=0 probes only
 pkill("pk_target.dgh", 9, "--force")      :@ -f / --force
 [20] v13 new: TLS 1.3 first / js_run / hosts / $% / killall / up_srv / 91 status codes
 print(killall("dgh_zzz_no_such_proc_name", "SIGKILL"))   :@ 0
@@ -463,7 +504,8 @@ print(enxxd("6464"))                  :@ dd
 print(hex_encode(enxxd("410042ff")))  :@ 410042FF
 print(js_run("({a:1,b:[2,3]})", "--json"))                :@ {"a":1,"b":[2,3]}
 print(js_run("const f=async()=>await Promise.resolve(42); await f()"))  :@ 42
-hosts_get()                              :@ full text of /etchosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks
+hosts_get()                              :@ full text of /etc
+hosts_set("9.9.9.9 z.test\n", "--dry")    :@ 17 (checks
   print(http_server.hs_status_text(999), "|", http_server.hs_status_known(999), "|", http_server.hs_status_class(999))  :@ Unknown Status | 0 |
 from up_srv import serve, handle, cli, safe_name, UP_SRV_VERSION; print(UP_SRV_VERSION, safe_name("../a/b.txt"))  :@ 2.0 b.txt
 notes: fprintf.inc / DG_BIF_C("fprintf") / fp_splice_handle / fpb_grow / O_APPEND / out_write / base-1e9 / IEEE754
@@ -479,8 +521,7 @@ notes: patch_opt / undefined function / PID 1 allowed
 notes: --at=1 / --at=2 / he_parse_at / replace_opt / PATCH_VERSION = "5.1" / PID 1 allowed
 notes: patch.inc / dry_report / 140504 / 1470 / qemu.inc / 626 / 3rd/qemu_src / qemu_init / MachineState / 16550A
 notes: 0x3f8 / 0xb8000 / TCG / qemu_main_loop / PT_LOAD / self_test_deep / 73400390 / DD_MAX_BYTES / dd_plan
-notes: dd_bs_ok / dg_copy_stream
-notes: handle_ext.inc / 121 / .pwrite( / .nano( / fd_register_path / fd_path / g_open_paths / sys_dkill
+notes: dd_bs_ok / dg_copy_streamnotes: handle_ext.inc / 121 / .pwrite( / .nano( / fd_register_path / fd_path / g_open_paths / sys_dkill
 notes: os_proc_dkill / image_size / dgh_pwrite / same size as original image
 notes: java_run( / java_vm.inc / 980 / CAFEBABE / MANIFEST.MF / BootstrapMethods / invokedynamic
 notes: makeConcatWithConstants / tableswitch / lookupswitch / gen_java_fixtures.py / libjvm / PATH=/nonexistent
@@ -508,7 +549,8 @@ notes: features100.inc / logo.inc / logo_data.inc / openapp.inc / dgh_logo.rc / 
 notes: DGHLOGO / g_dgh_logo_png / ShellExecuteA / ANDROID_ROOT / build.prop / /system/bin/am / /system/bin/monkey
 notes: LAUNCHER / dg_builtin_scan / dg_is_builtin_name / DG_BIF_C / A_EXPRSTMT / cmd_find_amp / bg=1 / dgh.script
 notes: HKEY_CLASSES_ROOT / IShellLinkW / DefaultIcon / decompile to .dgh source / install now / 474 / 165 / obf.dgh / enc_check_080 / enc_help
-notes: enc_report / b64dec / update-mime-database / DGH_MODULE_ROOT_DEFAULT / cp.copy / logo( / encode.dghnotes: findall(f, / apply_from_back / write_one / --at=N / slice(sha256 / ftruncate / PATCH_VERSION / full patch
+notes: enc_report / b64dec / update-mime-database / DGH_MODULE_ROOT_DEFAULT / cp.copy / logo( / encode.dgh
+notes: findall(f, / apply_from_back / write_one / --at=N / slice(sha256 / ftruncate / PATCH_VERSION / full patch
 notes: splice / backwards / json.set
 notes: sroot.inc / hits.inc / V_HITS / SYS_chroot / SYS_chdir / realpath / GetFullPathNameA / dg_sroot_remap_cmd
 notes: dg_sroot_root / dg_sroot_cwd / g_sroot_root / userns / lpCurrentDirectory / hits_method / hits_from_fd
@@ -523,8 +565,7 @@ notes: zstd_sdk.c / dg_verify_sha / tls12_rec_peek / tls12_client_start / extras
 notes: print(HI) / 1128 / DGH_DOWNLOAD_LOG / q-sig=abc%3Bdef / DGH_TLS_TIMEOUT_MS / --https / setyin("100%")
 notes: SysWOW64 / fsck.ext3 -fn / os.OS_VERSION / JS_EVAL_FLAG_ASYNC / DGH_HOSTS_PATH / mbedTLS / tls13.inc
 notes: hs_set_detail_log / 14 assertions / 0 external commands / yes.y(n) / yes.n() / yes.confirm()
-notes: dgh-install.exe / dgh-install_32.exe / RT_RCDATA / C:\Windows\System32 / CREATE_NEW_CONSOLE
-notes: TYPE_APPLICATION_OVERLAY / CreateWindowEx / WM_PAINT / SYSTEM_ALERT_WINDOW / NtQueryInformationProcess
+notes: dgh-install.exe / dgh-install_32.exe / RT_RCDATA / C:\Windows\System32 / CREATE_NEW_CONSOLEnotes: TYPE_APPLICATION_OVERLAY / CreateWindowEx / WM_PAINT / SYSTEM_ALERT_WINDOW / NtQueryInformationProcess
 notes: .bat .cmd -> cmd.exe / .msi -> msiexec.exe / SearchPathA / g_ready / XSync / pthread_timedjoin_np 3s
 notes: pthread_cancel / XCloseDisplay / yes.dgh / \\n -> 5c0a0a / ENOSYS / mke2fs.inc / yes.y() / --sava= / box86
 notes: qemu-user-static / partitions / PhysicalDriveN / WMO / dgh_cmd_run / mtk 3725 / Lzma2Enc.c / Lzma2Dec.c
@@ -558,7 +599,8 @@ print(confirm("overwrite?"))                  :@ 1
 soda("T_cmd","true"); hkp("T_cmd"); print(thnn("T_cmd"))    :@ 0
 print(time("--ji=0:0:1"))                                     :@ 1
 [22] v15 fix: X11 real window no longer segfaults / clear no longer hangs
-Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, noDGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ headless text mode
+Xvfb :99 -screen 0 800x600x24 &amp; DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ real popup, no
+DGH_WINDOW_TEXT=1 ./dgh -e 'window("make","t","blue")'  :@ headless text mode
 DGH_NW_FONTSET=1 DISPLAY=:99 ./dgh -e 'window("make","CJK title","blue")'  :@ only for dynamic
 [23] v16 new: boxes / fkill / getcpu / weather / make / --yong / --sava / wipefs / .grep
 boxes("box64","./no_such_elf")       :@ explicit error 1
@@ -576,9 +618,7 @@ full os; print(os.base64_enc("hi"))             :@ aGk=; os.base64_dec(
 full os; print(json_get(os.json("{\"k\":1}"), "k"))   :@ 1; os.json modes
 full os; print(os.os_self_test_newapi())       :@ 1
 $%                                            :@ expands to the
-print("BARE=", $%, " STR=", "$%", " LIT=", '$%')  :@ in a script file all
-copy("/tmp/test.txt", '/tmp/test-2.txt')       :@ real byte copy
-dd.if("/dev/zero").of("/tmp/zero.txt").count(1).bs(2).written()   :@ 2; file is 2 bytes
+print("BARE=", $%, " STR=", "$%", " LIT=", '$%')  :@ in a script file allcopy("/tmp/test.txt", '/tmp/test-2.txt')       :@ real byte copy
 notes: 3rd/ / /dev/block/ / /proc/partitions
 notes: tools/boxes_gen.c
 [26] v19 new: Windows installer GUI by default (CJK window + hand-drawn progress bar) / -h headless
@@ -595,7 +635,6 @@ full base85; print(base85.self_test_alphabet(), base85.self_test_tools())   :@ 1
   $(TRIP)-as/ld/windres (equivalent to -B), BFLAGS := $(if $(WIN_BINUTILS),-B$(WIN_BINUTILS),)
 [28] v21 new: sroot chroot manager / open-handle hit view unlimited chaining / b85 invalid-char UAF fix
 sroot("--chroot","/root","/bin/echo","hi")        :@ multiple tokens
-run_command("id 2>/dev/null")                    :@ output still
 [29] v22: patch module v3.1 adapts to the hit view / findall(fd,pattern) global builtin demos
 print(len(findall("abcabcabc","bc")), at(findall("abcabcabc","bc"),2))   :@ 3 7 (findall
 from patch import patch_file; print(patch_file("/tmp/x.txt","foo","LONGER-THAN-FOO",0,2,0))   :@ 2 (new module
@@ -618,7 +657,8 @@ print(debugfs("$IMG","write /tmp/src /hello.txt","mkdir /sub","ln /hello.txt /ha
 print(debugfs("$IMG","ls -l /","bmap /hello.txt 0","blocks &lt;12>","ncheck 12 13","icheck 519"))   :@
 print(debugfs("$IMG","sif /hello.txt mode 0600","ssv s_mnt_count 3","rm /hard.txt","ls -l /"))   :@
 [31] v24: no new syntax, only one regression-assertion wording sync
-  check_has "... no node string call ..." src/dgh.c 'DG_BIF_C("js_run")'   :@ old form[32] v25 new: nano full-screen editor builtin / app &amp; window icons / debugfs rm options / comma-token semantics fix
+  check_has "... no node string call ..." src/dgh.c 'DG_BIF_C("js_run")'   :@ old form
+[32] v25 new: nano full-screen editor builtin / app &amp; window icons / debugfs rm options / comma-token semantics fix
 printf 'Hello\017\030' | ./dgh -e "nano(\"a.txt\")"   :@ rc=0 and file
 printf 'ZZ\030N' | ./dgh -e "nano(\"c.txt\")"        :@ ^X N discards
 printf 'QQ\030Y' | ./dgh -e "nano(\"d.txt\")"        :@ ^X Y really saves
@@ -627,18 +667,15 @@ rm [-r|-i|-f|-rf|-ri|-rif] &lt;path>...            :@ GNU-style short-opti
 re.fullmatch("a(b|c)+d","abcbcd")                 :@ whole-string match
 re.search("[0-9]+","ab12cd")                      :@ first match start
 re.sub("(\\w+)-(\\w+)","\\2:\\1","ab-cd ef-gh")    :@ backrefs \1..\9
-re.split("[,\\s]+","a, b  c") / re.escape("a.b+c") / re.groups("(a)(b)") / re.error("a[")   :@
 os.sqlite_version(path)                            :@ returns 3 when
 split("a,b,c",",") / __split("a,b,c",",")         :@ two string args
 for_fast_seq                                       :@ pure-integer seq A
 mkimge("i","/sdcard/twrp.img")                     :@ header info only
-re.sub backrefs in practice                        :@ fixed in v27
 [34] v27 new: backslash / re-layer hijack (re.sub backref fix) / os.time / wt module / wine persistent recheck
 os.time("%Y-%m-%d %H:%M:%S")                      :@ local time string
 wt.write_default(path,"HI") / wt.append(path,"HI") :@ default w mode
 [35] v28 new: java_run embedded JVM interpreter / 7 sysapi builtins / mkimge any dir / -U UA override / dgh-init.d.c
-mktemp() / mktemp("d") / mktemp("tmplXXXXXX")     :@ really creates a
-cmp(a,b)                                          :@ both files: byte
+mktemp() / mktemp("d") / mktemp("tmplXXXXXX")     :@ really creates acmp(a,b)                                          :@ both files: byte
 mknod("path","c"/"b"/"p"/"f",major,minor)         :@ Linux real mknod(2)
 df("/")                                            :@ Linux statvfs
 mkimge("c","out.img","srcdir")                    :@ three-arg form with
@@ -657,13 +694,11 @@ fn replace_all(path,needle,data)               :@ every hit (--at=all)
   :@ prefix (print(patch_
   the :@ comment prefix to
   replace_opt wrappers, patch has no bare print example lines missing :@ , example
-  lines carry the :@ prefix
 notes: v31's patch_at / replace_at / replace_opt were transitional forms, removed in
 [40] v33 new: boxes build-time compile of box64.o/box86.o / six-level lookup / level 6 off by default / arch-filtered recipe
 [41] v34 new: fprintf (C printf(3) formatted stream writes) / handle splice chaining / libm-free float kernel
   clear diagnostic on failure
 Three kinds of stream:
-fprintf("stderr",...)                           :@ real stderr
   fopen(path,"a") + fprintf + fclose
   the stream position to the end of the new content
   pread/pwrite come from the win_compat_post.h compat layer
@@ -685,7 +720,8 @@ notes: + Windows socket compat.
 notes: 1) importing a "script" (not a module) with top-level exit no longer
 notes: SIGABRT(6): fixture tests/cases/import_script_exit.dgh has usage();
 notes: exit(2) at top level; old import printed usage then free(): double free
-notes: detected in tcache 2 / Aborted(134).notes: root cause: load_module attached pool-managed pdir directly to
+notes: detected in tcache 2 / Aborted(134).
+notes: root cause: load_module attached pool-managed pdir directly to
 notes: rt->script_dir; a top-level exit() triggers dgh_cleanup(), which raw-free's
 notes: script_dir then walks g_strpool and free's pdir again.
 notes: fix: script_dir ownership belongs to rt (rt_init malloc, dgh_cleanup raw
@@ -705,8 +741,7 @@ notes: main script exit(2) -> 2; #icud exit(7) -> 7.
 notes: 2) pool registry g_strpool dedup: old pool_remove unregistered only the
 notes: latest slot, leaving a dangling slot + a new slot at the malloc-reused
 notes: address -> cleanup free's the same address twice and Aborts; now pool_add
-notes: dedups and reuses NULL slots, pool_remove removes ALL same-address slots
-notes: and returns whether registered, pooled_free/s_free free only when registered
+notes: dedups and reuses NULL slots, pool_remove removes ALL same-address slotsnotes: and returns whether registered, pooled_free/s_free free only when registered
 notes: (shared by Str/Ast/Env tables, flat-free architecture unchanged).
 notes: in practice: importing the same current-dir module three times rc=0, no
 notes: double free/Aborted, usage really runs; both platforms' dgh.c carry it.
@@ -739,9 +774,73 @@ notes: version still dgh-GNU v100.0, make check still 1128 assertions;
 notes: tests/run.sh +7334, wine_syntax.sh +3274, wine_syntax_persist.sh +4364.
 notes: #icud relative paths resolve against the package dir; to run as a script
 notes: use #icud script.dgh or plain dgh script.dgh.
+[43] v36 new: /* */ multi-line comments / index builtin (str.index) / shared postfix() / rebootpid stdin-script restart fix
+notes: one new syntax + one new builtin this round, plus a rebootpid restart fix.
+notes: 1) /* ... */ multi-line comments (Java/C style, new lexer branch):
+notes: the lexer scans to the closing marker, re-emitting T_NEWLINE per internal
+notes: newline to preserve statement-by-statement semantics; a single-line comment
+notes: equals whitespace and does not affect surrounding statements; /* and */
+notes: inside strings never take the comment branch and are kept verbatim.
+notes: unterminated gives a clear syntax diagnostic "unterminated /* long comment
+notes: (missing */)" + file:line:column + source pointer, dropping only the current
+notes: line so later statements still run; Lexer gains nl_pending, dgh.h synced.
+notes: in practice: /* single-line comment */ then print("A"), three-line comment
+notes: then print("B"), print("/* not a comment */") -> A|B|/* not a comment */|;
+notes: unterminated diagnostic count 1.
+notes: 2) parser extracts .field / (call) suffixes into shared postfix()
+notes: (static Ast* postfix): string literals can chain too, using the same parse
+notes: path as mod.fn() (Python style); both A_STR and identifier branches
+notes: return postfix(p,...); new seek_to() resets lexer position.
+notes: 3) index builtin (Python str.index semantics, src/index.inc 48 lines,
+notes: byte-identical both platforms, single-point include by features.inc,
+notes: DG_BIF_C("index") in the dynamic registry):
+notes: index(src, sub[, start[, end]]) -> byte offset of first occurrence
+notes: (0-based, relative to whole src); not found gives a runtime diagnostic
+notes: (Python raises ValueError; findall() is the one that returns all hits);
+notes: src can be a string or an open() handle (handle uses fstat + pread from 0,
+notes: leaving the current offset untouched), byte matching, binary safe;
+notes: start/end accept negative values (relative to end) and are clamped
+notes: (index_clamp), empty substring returns start; handle whitelist grows to
+notes: .index(sub).notes: three chaining forms: f=open(p,m).read(); f.index("sub"),
+notes: open(p,m).read().index("sub"), open(p,m).index("sub"); the full-name
+notes: index(string,sub) uses the same implementation; other string methods give
+notes: a "string has no .%s() method" diagnostic.
+notes: in practice: index("HELLO WORLD","WORLD") -> 6; "HELLO WORLD".index("O")
+notes: -> 4; open(...).read().index("WORLD") -> 6; open(...).index("HELLO") -> 0;
+notes: index("abcabc","abc",2) -> 3; negative start index("abcabc","bc",-3)
+notes: -> 4; index("abc","zz") clearly says substring not found.
+notes: 4) rebootpid stdin-script restart no longer hangs in an interactive shell
+notes: (src/sysapi.inc +2646, byte-identical both platforms):
+notes: repro: after dgh - &lt;&lt;'DGH' sleep(80) DGH in background, rebootpid(thatPID)
+notes: makes the new instance inherit the caller's stdio, so dgh - reads the
+notes: caller's terminal/pipe and enters REPL printing banner and >> , hanging.
+notes: fix (Linux, collected before termination since /proc/&lt;pid> disappears):
+notes: read /proc/&lt;pid>/cmdline raw NUL-separated bytes to restore argv exactly
+notes: (no longer sa_procs turning NUL into spaces then splitting on spaces, so
+notes: args with spaces are not mis-split), and readlink fd/0, fd/1, fd/2 real
+notes: sources; if fd/0 is a readable regular file -> redirect the new instance
+notes: to that file and really replay the script; pipe:/socket:/tty content was
+notes: already consumed and cannot be replayed -> stdin=/dev/null, dgh - hits EOF
+notes: and exits immediately, never entering an interactive shell; child calls
+notes: setsid() to leave the session; stdout/stderr also do not inherit the
+notes: caller's pipes (append for regular files, else /dev/null) so the banner
+notes: never lands in caller output; execv prefers the absolute
+notes: /proc/&lt;pid>/exe path, falling back to argv[0]/execvp.
+notes: Windows uses STARTF_USESTDHANDLES pointing 0/1/2 at the NUL device to
+notes: avoid the same hang under wine; the diagnostic honestly states
+notes: "replayable file" or "pipe/terminal, script content not replayable".
+notes: in practice: heredoc(pipe) call output has no banner, no >>, no leftover
+notes: REPL process, plus one "not replayable, new instance stdin=/dev/null";
+notes: dgh - &lt; /tmp/rp_script.dgh new instance stays alive and really reruns
+notes: sleep(30).
+notes: version still dgh-GNU v100.0, make check still 1128 assertions;
+notes: tests/run.sh +4051, wine_syntax.sh +1215, wine_syntax_persist.sh +1596.
 open(p,"rw").fprintf("%s","hi")                          :@ handle splice chain
 print(qemu("self_test"))                                  :@ embedded guest check 1
 full dd; print(dd.self_test_deep())                       :@ 73400390 bytes real write
-full patch; print(patch.patch_file(p,"HI","Q",0,1,0,"--at=2"))  :@ 7th arg direct</pre></div>
+full patch; print(patch.patch_file(p,"HI","Q",0,1,0,"--at=2"))  :@ 7th arg direct
+notes: index kernel static Val bif_index; sysapi reads /proc/%ld/cmdline,
+notes: execv(exe,argv) prefers the absolute /proc/&lt;pid>/exe path.
+notes: re.sub backreference: v26 emitted a literal string, fixed in v27 (\2:\1 -> cd:ab).</pre></div>
 <footer class=t data-z="依据 spec.md / README.md · full http_server 的 serve() 真 TCP 实测 200 / 404 / 405" data-e="Based on spec.md / README.md · verified over real TCP by full http_server serve(): 200 / 404 / 405"></footer></main>
 </body></html>
